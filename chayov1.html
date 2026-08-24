@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consultorio de atención infantil: acompañamiento psicológico para niñas, niños y sus familias.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FEFCF9">
+  <title>Consultorio Infantil | Acompañamiento para crecer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* =========================================================
+       VARIABLES / IDENTIDAD VISUAL
+       ========================================================= */
+    :root {
+      --color-bg: #FEFCF9;
+      --color-primary: #C8E6D9;
+      --color-secondary: #E0D4F5;
+      --color-peach: #FFD8B1;
+      --color-pink: #F6D6E0;
+      --color-text: #3D3D3D;
+      --color-white: #FFFFFF;
+
+      --shadow-soft: 0 12px 35px rgba(61, 61, 61, 0.08);
+      --shadow-hover: 0 18px 42px rgba(61, 61, 61, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+
+      --container: 1180px;
+      --transition: 280ms ease;
+    }
+
+    /* =========================================================
+       RESET / BASE
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: "Nunito", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-peach);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      background: var(--color-primary);
+    }
+
+    /* =========================================================
+       UTILIDADES
+       ========================================================= */
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 82px 0;
+      overflow: hidden;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--color-text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--color-peach);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(2.65rem, 9vw, 5.7rem);
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .section-heading p {
+      margin-top: 16px;
+      font-size: 1.03rem;
+    }
+
+    .muted {
+      opacity: 0.78;
+    }
+
+    /* =========================================================
+       BARRA DE PROGRESO
+       ========================================================= */
+    #reading-progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 2000;
+      height: 4px;
+      width: 0;
+      background: var(--color-primary);
+      transform-origin: left;
+    }
+
+    /* =========================================================
+       HEADER
+       ========================================================= */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .site-header.scrolled {
+      background: rgba(254, 252, 249, 0.94);
+      box-shadow: 0 8px 25px rgba(61, 61, 61, 0.07);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      z-index: 1002;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: var(--color-text);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .desktop-nav a {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .desktop-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      left: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--color-text);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition);
+    }
+
+    .desktop-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: var(--color-text);
+      font-size: 1.1rem;
+      z-index: 1002;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 100px 32px 40px;
+      background: rgba(254, 252, 249, 0.98);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-15px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-menu a {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(61, 61, 61, 0.08);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       BOTONES
+       ========================================================= */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      overflow: hidden;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--color-text);
+      color: var(--color-white);
+      box-shadow: 0 12px 25px rgba(61, 61, 61, 0.15);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(61, 61, 61, 0.2);
+    }
+
+    .btn-secondary {
+      background: var(--color-white);
+      border: 1px solid rgba(61, 61, 61, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-peach);
+      transform: translateY(-2px);
+    }
+
+    /* Ripple */
+    .ripple {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      animation: ripple 550ms ease-out;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: translate(-50%, -50%) scale(20);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 92vh;
+      align-items: center;
+      padding: 120px 0 70px;
+      background: var(--color-bg);
+      isolation: isolate;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      content: "";
+      filter: blur(1px);
+      opacity: 0.75;
+    }
+
+    .hero::before {
+      top: 8%;
+      right: -100px;
+      width: 280px;
+      height: 280px;
+      background: var(--color-secondary);
+    }
+
+    .hero::after {
+      bottom: -120px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      background: var(--color-primary);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+    }
+
+    .hero-copy h1 span {
+      position: relative;
+      display: inline;
+    }
+
+    .hero-copy h1 span::after {
+      position: absolute;
+      right: 0;
+      bottom: -4px;
+      left: 3%;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--color-peach);
+      content: "";
+      opacity: 0.7;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    .hero-copy > p {
+      max-width: 620px;
+      margin-top: 24px;
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 370px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-blob {
+      position: absolute;
+      width: min(84vw, 470px);
+      aspect-ratio: 1;
+      border-radius: 48% 52% 58% 42% / 48% 40% 60% 52%;
+      background: var(--color-primary);
+      transform: rotate(-7deg);
+    }
+
+    .hero-blob::before {
+      position: absolute;
+      inset: 12%;
+      border-radius: inherit;
+      background: var(--color-secondary);
+      content: "";
+      opacity: 0.55;
+      transform: rotate(18deg);
+    }
+
+    .cat {
+      position: relative;
+      width: min(67vw, 350px);
+      aspect-ratio: 1 / 1.05;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      transform: translateY(4px);
+    }
+
+    .cat-body {
+      position: absolute;
+      bottom: 4%;
+      width: 63%;
+      height: 58%;
+      border-radius: 48% 48% 40% 40%;
+      background: #FFF8EF;
+      border: 4px solid var(--color-text);
+      box-shadow: 8px 10px 0 rgba(255, 216, 177, 0.65);
+    }
+
+    .cat-head {
+      position: absolute;
+      top: 9%;
+      width: 62%;
+      aspect-ratio: 1;
+      border-radius: 48%;
+      background: #FFF8EF;
+      border: 4px solid var(--color-text);
+      z-index: 3;
+    }
+
+    .cat-ear {
+      position: absolute;
+      top: -17%;
+      width: 36%;
+      aspect-ratio: 0.8;
+      background: #FFF8EF;
+      border: 4px solid var(--color-text);
+      z-index: -1;
+      transform: rotate(22deg);
+      border-radius: 12px 60% 12px 20px;
+    }
+
+    .cat-ear.left {
+      left: 4%;
+    }
+
+    .cat-ear.right {
+      right: 4%;
+      transform: scaleX(-1) rotate(22deg);
+    }
+
+    .cat-eye {
+      position: absolute;
+      top: 42%;
+      width: 13px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--color-text);
+    }
+
+    .cat-eye.left { left: 27%; }
+    .cat-eye.right { right: 27%; }
+
+    .cat-nose {
+      position: absolute;
+      top: 57%;
+      left: 50%;
+      width: 11px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-pink);
+      transform: translateX(-50%);
+    }
+
+    .cat-mouth {
+      position: absolute;
+      top: 62%;
+      left: 50%;
+      width: 28px;
+      height: 13px;
+      border-bottom: 2px solid var(--color-text);
+      border-radius: 0 0 50% 50%;
+      transform: translateX(-50%);
+    }
+
+    .cat-ear-inner {
+      position: absolute;
+      inset: 20%;
+      border-radius: 50%;
+      background: var(--color-pink);
+      opacity: 0.8;
+    }
+
+    .cat-whisker {
+      position: absolute;
+      width: 42px;
+      height: 1px;
+      background: var(--color-text);
+      opacity: 0.7;
+    }
+
+    .cat-whisker.one { left: -32px; top: 57%; transform: rotate(-8deg); }
+    .cat-whisker.two { left: -35px; top: 64%; transform: rotate(5deg); }
+    .cat-whisker.three { right: -32px; top: 57%; transform: rotate(8deg); }
+    .cat-whisker.four { right: -35px; top: 64%; transform: rotate(-5deg); }
+
+    .hero-note {
+      position: absolute;
+      right: 3%;
+      bottom: 2%;
+      z-index: 5;
+      max-width: 180px;
+      padding: 12px 15px;
+      border-radius: 18px 18px 18px 4px;
+      background: var(--color-white);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transform: rotate(3deg);
+    }
+
+    .hero-decoration {
+      position: absolute;
+      border: 3px solid rgba(61, 61, 61, 0.2);
+      border-radius: 50%;
+    }
+
+    .hero-decoration.one {
+      top: 7%;
+      left: 5%;
+      width: 28px;
+      height: 28px;
+    }
+
+    .hero-decoration.two {
+      right: 5%;
+      top: 28%;
+      width: 17px;
+      height: 17px;
+      background: var(--color-peach);
+      border: 0;
+    }
+
+    /* =========================================================
+       TRUST BADGES
+       ========================================================= */
+    .trust-strip {
+      padding: 25px 0;
+      background: var(--color-primary);
+    }
+
+    .trust-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .trust-badge i {
+      font-size: 1rem;
+    }
+
+    /* =========================================================
+       EQUIPO
+       ========================================================= */
+    .team {
+      background: var(--color-bg);
+    }
+
+    .team-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .professional-card {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--color-white);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .professional-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .professional-photo {
+      position: relative;
+      aspect-ratio: 1 / 1.02;
+      overflow: hidden;
+      background: var(--color-secondary);
+    }
+
+    .professional-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.7) 0 8%, transparent 9%),
+        var(--color-secondary);
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .professional-body {
+      padding: 24px;
+    }
+
+    .professional-specialty {
+      margin-top: 5px;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .professional-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 17px 0;
+    }
+
+    .meta-pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--color-bg);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .professional-quote {
+      padding-top: 15px;
+      border-top: 1px solid rgba(61, 61, 61, 0.08);
+      font-size: 0.94rem;
+    }
+
+    .professional-quote::before {
+      content: "“";
+      color: var(--color-peach);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 0;
+      vertical-align: -0.3em;
+      margin-right: 4px;
+    }
+
+    /* =========================================================
+       SERVICIOS
+       ========================================================= */
+    .services {
+      background: var(--color-secondary);
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .service-card {
+      position: relative;
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      background: var(--color-white);
+      box-shadow: 0 10px 30px rgba(61, 61, 61, 0.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .service-card:nth-child(2) {
+      background: #FEFCF9;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 17px;
+      background: var(--color-primary);
+      font-size: 1.25rem;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .service-card:nth-child(2) .service-icon {
+      background: var(--color-peach);
+    }
+
+    .service-card:nth-child(3) .service-icon {
+      background: var(--color-pink);
+    }
+
+    .service-card:hover .service-icon {
+      transform: translateY(-3px) rotate(-3deg);
+    }
+
+    .service-card p {
+      margin-top: 10px;
+      font-size: 0.96rem;
+      opacity: 0.8;
+    }
+
+    .service-link {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      margin-top: 22px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       TESTIMONIOS
+       ========================================================= */
+    .testimonials {
+      background: var(--color-bg);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .testimonial {
+      position: relative;
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      background: var(--color-peach);
+    }
+
+    .testimonial:nth-child(2) {
+      background: var(--color-pink);
+    }
+
+    .testimonial-mark {
+      margin-bottom: 12px;
+      font-size: 2.5rem;
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    .testimonial p {
+      font-size: 1.03rem;
+      font-weight: 600;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-white);
+    }
+
+    /* =========================================================
+       RINCÓN DE LOS NIÑOS
+       ========================================================= */
+    .kids-corner {
+      background: var(--color-primary);
+    }
+
+    .kids-grid {
+      display: grid;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .emotion-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .emotion-btn {
+      min-height: 100px;
+      padding: 15px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--color-text);
+      font-weight: 800;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .emotion-btn:hover,
+    .emotion-btn.active {
+      background: var(--color-white);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(61, 61, 61, 0.09);
+    }
+
+    .emotion-icon {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 1.7rem;
+    }
+
+    .emotion-result {
+      position: relative;
+      min-height: 330px;
+      padding: 28px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--color-white);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .emotion-result::after {
+      position: absolute;
+      right: -60px;
+      bottom: -80px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: var(--color-secondary);
+      content: "";
+      opacity: 0.5;
+    }
+
+    .emotion-result h3 {
+      font-size: 1.7rem;
+    }
+
+    .emotion-description {
+      margin-top: 14px;
+      max-width: 480px;
+    }
+
+    .cat-mini {
+      position: absolute;
+      right: 15px;
+      bottom: 5px;
+      width: 120px;
+      height: 120px;
+      z-index: 2;
+      transform: rotate(4deg);
+    }
+
+    .cat-mini::before {
+      position: absolute;
+      inset: 28% 8% 4%;
+      border: 3px solid var(--color-text);
+      border-radius: 48%;
+      background: #FFF8EF;
+      content: "";
+    }
+
+    .cat-mini::after {
+      position: absolute;
+      top: 8%;
+      left: 25%;
+      width: 55%;
+      aspect-ratio: 1;
+      border: 3px solid var(--color-text);
+      border-radius: 50%;
+      background: #FFF8EF;
+      content: "";
+    }
+
+    .cat-mini-face {
+      position: absolute;
+      top: 42%;
+      left: 43%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-text);
+      box-shadow: 22px 0 var(--color-text);
+      z-index: 3;
+    }
+
+    /* =========================================================
+       FAQ
+       ========================================================= */
+    .faq {
+      background: var(--color-bg);
+    }
+
+    .faq-list {
+      max-width: 850px;
+      margin-inline: auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(61, 61, 61, 0.12);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 4px;
+      background: transparent;
+      color: var(--color-text);
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .faq-icon {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-primary);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--color-peach);
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 350ms ease;
+    }
+
+    .faq-answer > div {
+      overflow: hidden;
+    }
+
+    .faq-answer p {
+      padding: 0 4px 22px;
+      opacity: 0.8;
+    }
+
+    .faq-item.open .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    /* =========================================================
+       CONTACTO
+       ========================================================= */
+    .contact {
+      background: var(--color-secondary);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .contact-copy {
+      max-width: 530px;
+    }
+
+    .contact-copy h2 {
+      margin-bottom: 18px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .contact-info-item i {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-white);
+    }
+
+    .contact-form-wrapper {
+      padding: 25px;
+      border-radius: var(--radius-lg);
+      background: var(--color-white);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.87rem;
+      font-weight: 800;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      color: rgba(61, 61, 61, 0.5);
+      transform: translateY(-50%);
+      transition: color var(--transition);
+      pointer-events: none;
+    }
+
+    textarea + .input-icon {
+      top: 18px;
+      transform: none;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 15px 13px 44px;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      outline: none;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    textarea.form-control {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .form-control:focus {
+      border-color: var(--color-peach);
+      background: var(--color-white);
+      box-shadow: 0 0 0 4px rgba(255, 216, 177, 0.25);
+    }
+
+    .form-group:focus-within .input-icon {
+      color: var(--color-text);
+    }
+
+    .form-group.error .form-control {
+      border-color: #C97D8B;
+    }
+
+    .form-error {
+      display: block;
+      min-height: 18px;
+      margin-top: 4px;
+      color: #9A4F5E;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .form-submit {
+      width: 100%;
+    }
+
+    .success-message {
+      display: none;
+      position: relative;
+      min-height: 310px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .success-message.visible {
+      display: flex;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      font-size: 1.5rem;
+    }
+
+    .success-cat {
+      position: relative;
+      width: 90px;
+      height: 72px;
+      margin-top: 16px;
+    }
+
+    .success-cat::before {
+      position: absolute;
+      inset: 25% 15% 0;
+      border: 3px solid var(--color-text);
+      border-radius: 50%;
+      background: #FFF8EF;
+      content: "";
+    }
+
+    .success-cat::after {
+      position: absolute;
+      top: 0;
+      left: 25%;
+      width: 50%;
+      aspect-ratio: 1;
+      border: 3px solid var(--color-text);
+      border-radius: 50%;
+      background: #FFF8EF;
+      content: "";
+    }
+
+    .guide-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 25px;
+      padding: 17px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.65);
+    }
+
+    .guide-icon {
+      flex: 0 0 45px;
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--color-peach);
+    }
+
+    .guide-card strong {
+      display: block;
+    }
+
+    .guide-card small {
+      display: block;
+      margin-top: 2px;
+      opacity: 0.72;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .footer {
+      padding: 55px 0 25px;
+      background: var(--color-text);
+      color: var(--color-white);
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 30px;
+    }
+
+    .footer-brand {
+      max-width: 350px;
+    }
+
+    .footer-brand .brand {
+      color: var(--color-white);
+    }
+
+    .footer-brand p {
+      margin-top: 14px;
+      opacity: 0.75;
+      font-size: 0.9rem;
+    }
+
+    .footer h3 {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
+      opacity: 0.78;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .socials {
+      display: flex;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .social {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .social:hover {
+      background: var(--color-primary);
+      color: var(--color-text);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      opacity: 0.6;
+      font-size: 0.75rem;
+    }
+
+    /* =========================================================
+       WHATSAPP
+       ========================================================= */
+    .whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      font-size: 1.55rem;
+      box-shadow: 0 12px 30px rgba(61,61,61,.18);
+      opacity: 0;
+      transform: translateY(15px);
+      animation: whatsapp-in 700ms 900ms forwards;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 35px rgba(61,61,61,.23);
+    }
+
+    @keyframes whatsapp-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       FADE UP / REVEAL
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       CONFETI
+       ========================================================= */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       RESPONSIVE - TABLET
+       ========================================================= */
+    @media (min-width: 680px) {
+      .container {
+        width: min(calc(100% - 48px), var(--container));
+      }
+
+      .section {
+        padding: 100px 0;
+      }
+
+      .trust-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .team-grid,
+      .services-grid,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .team-grid .professional-card:last-child {
+        grid-column: 1 / -1;
+        width: min(100%, calc((100% - 22px) / 2));
+        margin-inline: auto;
+      }
+
+      .emotion-selector {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .contact-form-wrapper {
+        padding: 32px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    /* =========================================================
+       RESPONSIVE - DESKTOP
+       ========================================================= */
+    @media (min-width: 960px) {
+      .menu-toggle,
+      .mobile-menu {
+        display: none;
+      }
+
+      .desktop-nav,
+      .nav-cta {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 94vh;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 55px;
+      }
+
+      .hero-visual {
+        min-height: 550px;
+      }
+
+      .trust-list {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .team-grid,
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .team-grid .professional-card:last-child {
+        grid-column: auto;
+        width: auto;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .kids-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+      }
+
+      .emotion-selector {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 65px;
+      }
+
+      .contact-form-wrapper {
+        padding: 38px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* =========================================================
+       RESPONSIVE - LARGE DESKTOP
+       ========================================================= */
+    @media (min-width: 1200px) {
+      .hero-copy h1 {
+        max-width: 850px;
+      }
+
+      .hero-visual {
+        min-height: 600px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       BARRA DE PROGRESO
+       ========================================================= -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+
+      <a href="#inicio" class="brand" aria-label="Inicio - Consultorio Infantil">
+        <span class="brand-mark" aria-hidden="true">
+          <i class="fa-solid fa-heart"></i>
+        </span>
+        <span>Consultorio Infantil</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="#contacto">
+        Solicitar consulta
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Menú móvil -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+      <a href="#inicio">Inicio</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#rincon">Rincón de los niños</a>
+      <a href="#faq">Preguntas frecuentes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =======================================================
+         HERO
+         ======================================================= -->
+    <section class="hero" id="inicio">
+
+      <div class="hero-decoration one" aria-hidden="true"></div>
+      <div class="hero-decoration two" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Acompañamiento especializado para la infancia</div>
+
+          <h1>
+            Crecer también es
+            <span>aprender a sentirse bien.</span>
+          </h1>
+
+          <p>
+            Creamos un espacio seguro donde niñas, niños y sus familias
+            pueden encontrar herramientas para comprender lo que sienten
+            y afrontar juntos cada etapa.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary ripple-button" href="#contacto">
+              Solicitar una consulta
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+
+            <a class="btn btn-secondary" href="#equipo">
+              Conocer al equipo
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Ilustración decorativa de un gatito">
+
+          <div class="hero-blob" data-parallax="0.018" aria-hidden="true"></div>
+
+          <!-- Mascota ilustrativa creada con CSS para mantener el HTML autocontenido -->
+          <div class="cat" data-parallax="0.035" aria-hidden="true">
+            <div class="cat-body"></div>
+
+            <div class="cat-head">
+              <div class="cat-ear left">
+                <div class="cat-ear-inner"></div>
+              </div>
+              <div class="cat-ear right">
+                <div class="cat-ear-inner"></div>
+              </div>
+
+              <span class="cat-eye left"></span>
+              <span class="cat-eye right"></span>
+              <span class="cat-nose"></span>
+              <span class="cat-mouth"></span>
+
+              <span class="cat-whisker one"></span>
+              <span class="cat-whisker two"></span>
+              <span class="cat-whisker three"></span>
+              <span class="cat-whisker four"></span>
+            </div>
+          </div>
+
+          <div class="hero-note" data-parallax="0.025">
+            Un espacio para escuchar, comprender y acompañar.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         BADGES DE CONFIANZA
+         ======================================================= -->
+    <section class="trust-strip" aria-label="Principios del consultorio">
+      <div class="container trust-list">
+        <div class="trust-badge">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          Enfoque basado en evidencia
+        </div>
+
+        <div class="trust-badge">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          Confidencialidad
+        </div>
+
+        <div class="trust-badge">
+          <i class="fa-solid fa-child-reaching" aria-hidden="true"></i>
+          Atención centrada en la infancia
+        </div>
+
+        <div class="trust-badge">
+          <i class="fa-solid fa-people-roof" aria-hidden="true"></i>
+          Acompañamiento a familias
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         QUIÉNES SOMOS
+         ======================================================= -->
+    <section class="section team" id="equipo">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">Quiénes somos</div>
+          <h2>Un equipo para acompañar cada historia</h2>
+          <p>
+            Trabajamos desde una mirada integral, cercana y respetuosa
+            del ritmo de cada niña, niño y familia.
+          </p>
+        </div>
+
+        <div class="team-grid">
+
+          <!-- PROFESIONAL 1 -->
+          <article class="professional-card reveal">
+            <div class="professional-photo">
+              <!-- REEMPLAZAR: fotografía real de la profesional -->
+              <div class="photo-placeholder">
+                Fotografía de<br>Psicóloga Infantil
+              </div>
+            </div>
+
+            <div class="professional-body">
+              <h3>Dra. Ana Martínez</h3>
+              <p class="professional-specialty">Terapia de juego</p>
+
+              <div class="professional-meta">
+                <span class="meta-pill">Cédula: XXXXXXX</span>
+                <span class="meta-pill">8 años de experiencia</span>
+              </div>
+
+              <p class="professional-quote">
+                Cada niño merece un espacio donde pueda expresarse a su manera.
+              </p>
+            </div>
+          </article>
+
+          <!-- PROFESIONAL 2 -->
+          <article class="professional-card reveal">
+            <div class="professional-photo">
+              <!-- REEMPLAZAR: fotografía real de la profesional -->
+              <div class="photo-placeholder">
+                Fotografía de<br>Especialista Infantil
+              </div>
+            </div>
+
+            <div class="professional-body">
+              <h3>Mtra. Laura Hernández</h3>
+              <p class="professional-specialty">Neuropsicología infantil</p>
+
+              <div class="professional-meta">
+                <span class="meta-pill">Cédula: XXXXXXX</span>
+                <span class="meta-pill">10 años de experiencia</span>
+              </div>
+
+              <p class="professional-quote">
+                Comprender cómo aprende un niño también nos ayuda a entender cómo acompañarlo.
+              </p>
+            </div>
+          </article>
+
+          <!-- PROFESIONAL 3 -->
+          <article class="professional-card reveal">
+            <div class="professional-photo">
+              <!-- REEMPLAZAR: fotografía real de la profesional -->
+              <div class="photo-placeholder">
+                Fotografía de<br>Orientadora Familiar
+              </div>
+            </div>
+
+            <div class="professional-body">
+              <h3>Lic. Sofía Ramírez</h3>
+              <p class="professional-specialty">Orientación familiar</p>
+
+              <div class="professional-meta">
+                <span class="meta-pill">Cédula: XXXXXXX</span>
+                <span class="meta-pill">7 años de experiencia</span>
+              </div>
+
+              <p class="professional-quote">
+                Cuando acompañamos a la familia, también abrimos nuevas posibilidades para el niño.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SERVICIOS
+         ======================================================= -->
+    <section class="section services" id="servicios">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">Servicios</div>
+          <h2>¿Cómo podemos acompañarlos?</h2>
+          <p>
+            Cada servicio se adapta a las necesidades particulares del niño
+            y de su familia.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+
+            <h3>Terapia de juego</h3>
+
+            <p>
+              Utilizamos el juego como una forma natural de expresión para
+              ayudar a niñas y niños a comprender y comunicar lo que viven.
+            </p>
+
+            <a href="#contacto" class="service-link">
+              Conocer más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <i class="fa-solid fa-people-roof"></i>
+            </div>
+
+            <h3>Orientación a padres</h3>
+
+            <p>
+              Acompañamiento para madres, padres y cuidadores que desean
+              comprender mejor las necesidades emocionales de sus hijos.
+            </p>
+
+            <a href="#contacto" class="service-link">
+              Conocer más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <i class="fa-regular fa-heart"></i>
+            </div>
+
+            <h3>Evaluación emocional</h3>
+
+            <p>
+              Un proceso de valoración que ayuda a identificar necesidades
+              y orientar los siguientes pasos de acompañamiento.
+            </p>
+
+            <a href="#contacto" class="service-link">
+              Conocer más
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TESTIMONIOS
+         NOTA: contenido DEMOSTRATIVO, sustituir por testimonios reales.
+         ======================================================= -->
+    <section class="section testimonials" id="testimonios">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">Testimonios</div>
+          <h2>Lo que dicen las familias</h2>
+          <p class="muted">
+            Los siguientes textos son ejemplos de contenido y deben sustituirse
+            por testimonios autorizados antes de publicar.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+
+          <article class="testimonial reveal">
+            <div class="testimonial-mark" aria-hidden="true">“</div>
+
+            <p>
+              Desde las primeras sesiones sentimos que nuestra hija estaba
+              en un espacio donde podía expresarse sin miedo.
+            </p>
+
+            <div class="testimonial-author">
+              <span class="avatar" aria-hidden="true">
+                <i class="fa-solid fa-user"></i>
+              </span>
+              Mariana G.
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="testimonial-mark" aria-hidden="true">“</div>
+
+            <p>
+              Para nosotros fue importante sentir que también nos orientaban
+              como familia y no solamente atendían la situación de nuestro hijo.
+            </p>
+
+            <div class="testimonial-author">
+              <span class="avatar" aria-hidden="true">
+                <i class="fa-solid fa-user"></i>
+              </span>
+              Carlos R.
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         RINCÓN DE LOS NIÑOS
+         ======================================================= -->
+    <section class="section kids-corner" id="rincon">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">Rincón de los niños</div>
+          <h2>También podemos aprender a escuchar lo que sentimos</h2>
+          <p>
+            Elige una emoción y descubre un pequeño mensaje para acompañarla.
+          </p>
+        </div>
+
+        <div class="kids-grid">
+
+          <div class="emotion-selector reveal" role="group" aria-label="Seleccionar emoción">
+
+            <button class="emotion-btn active" type="button" data-emotion="alegria">
+              <span class="emotion-icon" aria-hidden="true">☀️</span>
+              Alegría
+            </button>
+
+            <button class="emotion-btn" type="button" data-emotion="tristeza">
+              <span class="emotion-icon" aria-hidden="true">🌧️</span>
+              Tristeza
+            </button>
+
+            <button class="emotion-btn" type="button" data-emotion="enojo">
+              <span class="emotion-icon" aria-hidden="true">🌋</span>
+              Enojo
+            </button>
+
+            <button class="emotion-btn" type="button" data-emotion="miedo">
+              <span class="emotion-icon" aria-hidden="true">🌙</span>
+              Miedo
+            </button>
+
+          </div>
+
+          <article class="emotion-result reveal" aria-live="polite">
+            <h3 id="emotion-title">Alegría</h3>
+
+            <p class="emotion-description" id="emotion-description">
+              La alegría nos ayuda a reconocer las cosas que disfrutamos
+              y compartirlas con quienes queremos.
+            </p>
+
+            <p class="emotion-description">
+              <strong>Consejo del gatito:</strong>
+              <span id="emotion-advice">
+                Puedes guardar un pequeño recuerdo de este momento feliz
+                o contárselo a alguien que quieras.
+              </span>
+            </p>
+
+            <div class="cat-mini" aria-hidden="true">
+              <span class="cat-mini-face"></span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FAQ
+         ======================================================= -->
+    <section class="section faq" id="faq">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">Preguntas frecuentes</div>
+          <h2>Antes de dar el primer paso</h2>
+          <p>
+            Algunas respuestas para las dudas que suelen surgir al comenzar.
+          </p>
+        </div>
+
+        <div class="faq-list">
+
+          <div class="faq-item reveal">
+            <button
+              class="faq-question"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-answer-1">
+              <span>¿Cómo sé si mi hijo necesita apoyo psicológico?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </button>
+
+            <div class="faq-answer" id="faq-answer-1">
+              <div>
+                <p>
+                  No existe una única señal. Cambios persistentes en el estado
+                  de ánimo, conducta, sueño, convivencia, desempeño escolar o
+                  forma de relacionarse pueden ser motivos para solicitar orientación.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button
+              class="faq-question"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-answer-2">
+              <span>¿Cuánto dura una sesión?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </button>
+
+            <div class="faq-answer" id="faq-answer-2">
+              <div>
+                <p>
+                  La duración puede variar de acuerdo con la edad, el tipo de
+                  atención y las necesidades particulares. La información exacta
+                  se proporciona al agendar.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button
+              class="faq-question"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-answer-3">
+              <span>¿Los padres participan en las sesiones?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </button>
+
+            <div class="faq-answer" id="faq-answer-3">
+              <div>
+                <p>
+                  La participación familiar depende del proceso y de las
+                  necesidades del niño. En determinados momentos puede ser
+                  importante trabajar directamente con madres, padres o cuidadores.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button
+              class="faq-question"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-answer-4">
+              <span>¿Cómo puedo preparar a mi hijo para su primera consulta?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </button>
+
+            <div class="faq-answer" id="faq-answer-4">
+              <div>
+                <p>
+                  Lo ideal es explicarle con palabras sencillas que conocerá a
+                  una persona que quiere ayudarlo. Evita presentarlo como un
+                  castigo o decirle que debe "portarse bien" durante la sesión.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button
+              class="faq-question"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-answer-5">
+              <span>¿La información compartida durante las sesiones es confidencial?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </button>
+
+            <div class="faq-answer" id="faq-answer-5">
+              <div>
+                <p>
+                  La confidencialidad forma parte del proceso profesional.
+                  Sus alcances y las situaciones que requieren informar a los
+                  responsables se explican durante el proceso de atención.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button
+              class="faq-question"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-answer-6">
+              <span>¿Cuándo debería solicitar una valoración?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+            </button>
+
+            <div class="faq-answer" id="faq-answer-6">
+              <div>
+                <p>
+                  Si existe una preocupación que persiste, afecta la vida
+                  cotidiana o genera dudas importantes en la familia, solicitar
+                  una orientación puede ser un buen primer paso.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CONTACTO
+         ======================================================= -->
+    <section class="section contact" id="contacto">
+      <div class="container contact-grid">
+
+        <div class="contact-copy reveal">
+          <div class="eyebrow">Contacto</div>
+
+          <h2>Hablemos sobre cómo podemos acompañarlos</h2>
+
+          <p>
+            Si tienes dudas sobre el proceso o quieres saber qué tipo de
+            atención puede ser adecuada para tu hijo, puedes escribirnos.
+          </p>
+
+          <div class="contact-info">
+            <!-- REEMPLAZAR DATOS -->
+            <div class="contact-info-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>Zona de atención — Ciudad de México</span>
+            </div>
+
+            <div class="contact-info-item">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <span>55 XXXX XXXX</span>
+            </div>
+
+            <div class="contact-info-item">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span>contacto@consultorio.example</span>
+            </div>
+
+            <div class="contact-info-item">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Lun — Vie · 10:00 — 19:00</span>
+            </div>
+          </div>
+
+          <!-- Guía descargable -->
+          <div class="guide-card">
+            <div class="guide-icon" aria-hidden="true">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+
+            <div>
+              <strong>Guía para familias</strong>
+              <small>5 señales para saber cuándo buscar apoyo emocional</small>
+            </div>
+
+            <!-- REEMPLAZAR: agregar aquí el PDF real -->
+            <a
+              href="#"
+              class="btn btn-secondary"
+              style="margin-left:auto; min-height:40px; padding:8px 14px; font-size:.8rem;"
+              onclick="event.preventDefault(); alert('Coloca aquí el archivo PDF real antes de publicar.');">
+              Descargar
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper reveal">
+
+          <form id="contact-form" novalidate>
+
+            <div class="form-group">
+              <label for="name">Nombre</label>
+              <div class="input-wrap">
+                <input
+                  class="form-control"
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Tu nombre"
+                  required>
+                <i class="fa-regular fa-user input-icon" aria-hidden="true"></i>
+              </div>
+              <span class="form-error" id="name-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Teléfono</label>
+              <div class="input-wrap">
+                <input
+                  class="form-control"
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="55 XXXX XXXX"
+                  required>
+                <i class="fa-solid fa-phone input-icon" aria-hidden="true"></i>
+              </div>
+              <span class="form-error" id="phone-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <div class="input-wrap">
+                <input
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="nombre@correo.com"
+                  required>
+                <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+              </div>
+              <span class="form-error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje</label>
+              <div class="input-wrap">
+                <textarea
+                  class="form-control"
+                  id="message"
+                  name="message"
+                  placeholder="Cuéntanos brevemente en qué podemos ayudarte."
+                  required></textarea>
+                <i class="fa-regular fa-comment-dots input-icon" aria-hidden="true"></i>
+              </div>
+              <span class="form-error" id="message-error"></span>
+            </div>
+
+            <button class="btn btn-primary form-submit ripple-button" type="submit">
+              Enviar mensaje
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+
+          </form>
+
+          <!-- Estado de éxito -->
+          <div class="success-message" id="success-message" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3>¡Gracias por escribirnos!</h3>
+
+            <p style="margin-top:10px;">
+              Hemos recibido tu mensaje. En breve podrás recibir información
+              sobre los siguientes pasos.
+            </p>
+
+            <div class="success-cat" aria-hidden="true"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#inicio" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <i class="fa-solid fa-heart"></i>
+            </span>
+            <span>Consultorio Infantil</span>
+          </a>
+
+          <p>
+            Un espacio profesional y cercano para acompañar a niñas,
+            niños y sus familias.
+          </p>
+
+          <div class="socials" aria-label="Redes sociales">
+            <!-- REEMPLAZAR URLs -->
+            <a href="#" class="social" aria-label="Instagram"
+               onclick="event.preventDefault();">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#" class="social" aria-label="Facebook"
+               onclick="event.preventDefault();">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#" class="social" aria-label="WhatsApp"
+               onclick="event.preventDefault();">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Explorar</h3>
+          <nav class="footer-links" aria-label="Enlaces del sitio">
+            <a href="#inicio">Inicio</a>
+            <a href="#equipo">Equipo</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#faq">Preguntas frecuentes</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3>Atención</h3>
+          <div class="footer-links">
+            <span>Zona de atención</span>
+            <span>55 XXXX XXXX</span>
+            <span>contacto@consultorio.example</span>
+            <span>Lun — Vie · 10:00 — 19:00</span>
+          </div>
+        </div>
+
+        <div>
+          <h3>Legal</h3>
+          <div class="footer-links">
+            <!-- REEMPLAZAR: enlaces legales reales -->
+            <a href="#" onclick="event.preventDefault();">Aviso de privacidad</a>
+            <a href="#" onclick="event.preventDefault();">Términos y condiciones</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Consultorio Infantil. Todos los derechos reservados.</span>
+        <span>Contenido demostrativo — sustituir datos antes de publicar.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       WHATSAPP
+       REEMPLAZAR XXXXXXXXXXXX POR EL NÚMERO REAL
+       ========================================================= -->
+  <a
+    class="whatsapp"
+    href="https://wa.me/XXXXXXXXXXXX"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <!-- Canvas para confeti -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script>
+    /* =========================================================
+       CONFIGURACIÓN GENERAL
+       ========================================================= */
+    const prefersReducedMotion =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* =========================================================
+       HEADER / MENÚ MÓVIL
+       ========================================================= */
+    const siteHeader = document.getElementById("site-header");
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileLinks = mobileMenu.querySelectorAll("a");
+
+    function updateHeader() {
+      siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+    }
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    function closeMenu() {
+      mobileMenu.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú");
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Cerrar menú" : "Abrir menú"
+      );
+
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    /* =========================================================
+       BARRA DE PROGRESO
+       ========================================================= */
+    const progressBar = document.getElementById("reading-progress");
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const documentHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const progress = documentHeight > 0
+        ? (scrollTop / documentHeight) * 100
+        : 0;
+
+      progressBar.style.width = `${Math.min(progress, 100)}%`;
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    /* =========================================================
+       INTERSECTION OBSERVER / FADE-UP
+       ========================================================= */
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -30px 0px"
+        }
+      );
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    /* =========================================================
+       PARALLAX — SOLO HERO / DESKTOP
+       ========================================================= */
+    const parallaxElements = document.querySelectorAll("[data-parallax]");
+
+    function updateParallax() {
+      if (prefersReducedMotion || window.innerWidth < 960) {
+        parallaxElements.forEach(element => {
+          element.style.transform = "";
+        });
+        return;
+      }
+
+      const hero = document.querySelector(".hero");
+      if (!hero) return;
+
+      const rect = hero.getBoundingClientRect();
+
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+      const offset = window.scrollY;
+
+      parallaxElements.forEach(element => {
+        const speed = Number(element.dataset.parallax);
+        element.style.transform =
+          `translateY(${offset * speed}px)`;
+      });
+    }
+
+    if (!prefersReducedMotion) {
+      window.addEventListener("scroll", updateParallax, { passive: true });
+      window.addEventListener("resize", updateParallax);
+      updateParallax();
+    }
+
+    /* =========================================================
+       RIPPLE — SOLO BOTONES CTA
+       ========================================================= */
+    document.querySelectorAll(".ripple-button").forEach(button => {
+      button.addEventListener("click", event => {
+        if (prefersReducedMotion) return;
+
+        const rect = button.getBoundingClientRect();
+        const ripple = document.createElement("span");
+
+        ripple.className = "ripple";
+        ripple.style.left = `${event.clientX - rect.left}px`;
+        ripple.style.top = `${event.clientY - rect.top}px`;
+
+        button.appendChild(ripple);
+
+        ripple.addEventListener("animationend", () => {
+          ripple.remove();
+        });
+      });
+    });
+
+    /* =========================================================
+       RULETA / SELECTOR DE EMOCIONES
+       ========================================================= */
+    const emotionData = {
+      alegria: {
+        title: "Alegría",
+        description:
+          "La alegría nos ayuda a reconocer las cosas que disfrutamos y compartirlas con quienes queremos.",
+        advice:
+          "Puedes guardar un pequeño recuerdo de este momento feliz o contárselo a alguien que quieras."
+      },
+
+      tristeza: {
+        title: "Tristeza",
+        description:
+          "La tristeza puede aparecer cuando perdemos algo, extrañamos a alguien o vivimos una situación difícil.",
+        advice:
+          "No tienes que esconderla. Puedes hablar de cómo te sientes con alguien en quien confíes."
+      },
+
+      enojo: {
+        title: "Enojo",
+        description:
+          "El enojo puede avisarnos que algo no nos gusta, nos parece injusto o necesitamos poner un límite.",
+        advice:
+          "Primero respira y busca un lugar tranquilo. Después puedes explicar qué fue lo que te molestó."
+      },
+
+      miedo: {
+        title: "Miedo",
+        description:
+          "El miedo intenta protegernos cuando algo nos parece desconocido, difícil o peligroso.",
+        advice:
+          "Puedes contarle a alguien de confianza qué te preocupa. Pedir ayuda también es una forma de ser valiente."
+      }
+    };
+
+    const emotionButtons = document.querySelectorAll(".emotion-btn");
+    const emotionTitle = document.getElementById("emotion-title");
+    const emotionDescription = document.getElementById("emotion-description");
+    const emotionAdvice = document.getElementById("emotion-advice");
+
+    emotionButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const emotion = emotionData[button.dataset.emotion];
+        if (!emotion) return;
+
+        emotionButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        emotionTitle.textContent = emotion.title;
+        emotionDescription.textContent = emotion.description;
+        emotionAdvice.textContent = emotion.advice;
+      });
+    });
+
+    /* =========================================================
+       FAQ ACCORDION
+       ========================================================= */
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+      const button = item.querySelector(".faq-question");
+      const icon = item.querySelector(".faq-icon i");
+
+      button.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+
+        faqItems.forEach(otherItem => {
+          otherItem.classList.remove("open");
+
+          const otherButton = otherItem.querySelector(".faq-question");
+          const otherIcon = otherItem.querySelector(".faq-icon i");
+
+          otherButton.setAttribute("aria-expanded", "false");
+          otherIcon.className = "fa-solid fa-plus";
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          button.setAttribute("aria-expanded", "true");
+          icon.className = "fa-solid fa-minus";
+        }
+      });
+    });
+
+    /* =========================================================
+       FORMULARIO
+       ========================================================= */
+    const form = document.getElementById("contact-form");
+    const successMessage = document.getElementById("success-message");
+
+    const fields = {
+      name: {
+        input: document.getElementById("name"),
+        error: document.getElementById("name-error"),
+        validate: value => value.trim().length >= 2,
+        message: "Escribe tu nombre."
+      },
+
+      phone: {
+        input: document.getElementById("phone"),
+        error: document.getElementById("phone-error"),
+        validate: value => {
+          const digits = value.replace(/\D/g, "");
+          return digits.length >= 10;
+        },
+        message: "Introduce un teléfono válido."
+      },
+
+      email: {
+        input: document.getElementById("email"),
+        error: document.getElementById("email-error"),
+        validate: value =>
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()),
+        message: "Introduce un correo electrónico válido."
+      },
+
+      message: {
+        input: document.getElementById("message"),
+        error: document.getElementById("message-error"),
+        validate: value => value.trim().length >= 10,
+        message: "Cuéntanos brevemente cómo podemos ayudarte."
+      }
+    };
+
+    function validateField(field) {
+      const group = field.input.closest(".form-group");
+      const value = field.input.value;
+      const valid = field.validate(value);
+
+      group.classList.toggle("error", !valid);
+      field.error.textContent = valid ? "" : field.message;
+
+      return valid;
+    }
+
+    Object.values(fields).forEach(field => {
+      field.input.addEventListener("blur", () => validateField(field));
+
+      field.input.addEventListener("input", () => {
+        if (field.input.closest(".form-group").classList.contains("error")) {
+          validateField(field);
+        }
+      });
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const valid = Object.values(fields)
+        .map(validateField)
+        .every(Boolean);
+
+      if (!valid) {
+        const firstError = Object.values(fields).find(
+          field => !field.validate(field.input.value)
+        );
+
+        if (firstError) {
+          firstError.input.focus();
+        }
+
+        return;
+      }
+
+      const submitButton = form.querySelector(".form-submit");
+      submitButton.disabled = true;
+      submitButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+
+      /*
+        IMPORTANTE:
+        Este formulario es demostrativo.
+        Aquí debe conectarse posteriormente el backend,
+        Formspree, API propia, Laravel, etc.
+      */
+
+      setTimeout(() => {
+        form.style.display = "none";
+        successMessage.classList.add("visible");
+        form.reset();
+
+        submitButton.disabled = false;
+        submitButton.innerHTML =
+          'Enviar mensaje <i class="fa-solid fa-paper-plane"></i>';
+
+        if (!prefersReducedMotion) {
+          launchConfetti();
+        }
+      }, 900);
+    });
+
+    /* =========================================================
+       CONFETI — VANILLA JS
+       ========================================================= */
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let confettiPieces = [];
+    let confettiAnimation = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function launchConfetti() {
+      confettiPieces = [];
+
+      const count = 75;
+
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 240,
+          y: window.innerHeight * 0.55,
+          size: 5 + Math.random() * 6,
+          speedX: (Math.random() - 0.5) * 9,
+          speedY: -5 - Math.random() * 8,
+          gravity: 0.18 + Math.random() * 0.08,
+          rotation: Math.random() * Math.PI,
+          rotationSpeed: (Math.random() - 0.5) * 0.2,
+          life: 100 + Math.random() * 70
+        });
+      }
+
+      if (confettiAnimation) {
+        cancelAnimationFrame(confettiAnimation);
+      }
+
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confettiPieces.forEach(piece => {
+        piece.x += piece.speedX;
+        piece.y += piece.speedY;
+        piece.speedY += piece.gravity;
+        piece.rotation += piece.rotationSpeed;
+        piece.life -= 1;
+
+        ctx.save();
+        ctx.translate(piece.x, piece.y);
+        ctx.rotate(piece.rotation);
+
+        const palette = [
+          "#C8E6D9",
+          "#E0D4F5",
+          "#FFD8B1",
+          "#F6D6E0"
+        ];
+
+        ctx.fillStyle = palette[
+          Math.floor(Math.random() * palette.length)
+        ];
+
+        ctx.fillRect(
+          -piece.size / 2,
+          -piece.size / 2,
+          piece.size,
+          piece.size * 0.65
+        );
+
+        ctx.restore();
+      });
+
+      confettiPieces = confettiPieces.filter(piece => piece.life > 0);
+
+      if (confettiPieces.length > 0) {
+        confettiAnimation = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiAnimation = null;
+      }
+    }
+
+    /* =========================================================
+       ESCAPE PARA CERRAR MENÚ
+       ========================================================= */
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && mobileMenu.classList.contains("open")) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+  </script>
+
+</body>
+</html>

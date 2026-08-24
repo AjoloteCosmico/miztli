@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consultorio de atención infantil. Terapia de juego, orientación a padres y evaluación emocional con un equipo profesional y cálido.">
+  <title>Pequeños Corazones | Atención Infantil</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    /* ========== VARIABLES Y RESET ========== */
+    :root {
+      --bg-base: #FEFCF9;
+      --primary: #C8E6D9;
+      --secondary: #E0D4F5;
+      --accent-warm: #FFD8B1;
+      --accent-pink: #F6D6E0;
+      --text: #3D3D3D;
+      --text-light: #5A5A5A;
+      --white: #FFFFFF;
+      --shadow-soft: 0 4px 20px rgba(61, 61, 61, 0.08);
+      --shadow-hover: 0 12px 28px rgba(61, 61, 61, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Nunito', 'Quicksand', system-ui, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button, input, textarea { font-family: inherit; }
+
+    /* ========== UTILIDADES ========== */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background-color: var(--primary);
+    }
+
+    .section-lilac {
+      background-color: var(--secondary);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-pink);
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(246, 214, 224, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(246, 214, 224, 0.65);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--text);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+    }
+
+    /* ========== BARRA DE PROGRESO ========== */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-pink));
+      width: 0%;
+      z-index: 1001;
+      transition: width 0.1s linear;
+    }
+
+    /* ========== HEADER / NAV ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+
+    header.scrolled {
+      background: rgba(254, 252, 249, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 16px rgba(61, 61, 61, 0.06);
+      padding: 0.65rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo span {
+      color: #7AB89A;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 320px;
+      height: 100vh;
+      background: var(--white);
+      box-shadow: -4px 0 24px rgba(0,0,0,0.08);
+      padding: 5rem 1.5rem 2rem;
+      transition: right 0.35s ease;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .mobile-menu.open {
+      right: 0;
+    }
+
+    .mobile-menu a {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 998;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      padding-bottom: 3rem;
+      background: linear-gradient(165deg, var(--bg-base) 0%, #F5F9F6 50%, var(--primary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-bg-shapes .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.35;
+    }
+
+    .shape-1 {
+      width: 280px;
+      height: 280px;
+      background: var(--secondary);
+      top: -60px;
+      right: -40px;
+    }
+
+    .shape-2 {
+      width: 180px;
+      height: 180px;
+      background: var(--accent-warm);
+      bottom: 10%;
+      left: -50px;
+    }
+
+    .shape-3 {
+      width: 120px;
+      height: 120px;
+      background: var(--accent-pink);
+      top: 40%;
+      right: 15%;
+      opacity: 0.25;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      max-width: 640px;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 480px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .hero-mascot {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+    }
+
+    .hero-mascot svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));
+    }
+
+    /* Parallax suave solo en fondo */
+    .parallax-layer {
+      will-change: transform;
+    }
+
+    /* ========== QUIÉNES SOMOS ========== */
+    .team-intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      color: var(--text-light);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      background: var(--white);
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .badge i {
+      color: #7AB89A;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .team-photo {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      border: 4px solid var(--primary);
+      background: var(--primary);
+    }
+
+    .team-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .team-specialty {
+      color: #7AB89A;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-meta {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .team-phrase {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* ========== SERVICIOS ========== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--primary);
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.08);
+    }
+
+    .service-icon i {
+      font-size: 1.5rem;
+      color: #5A9B7A;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    /* ========== TESTIMONIOS ========== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 0.75rem;
+      left: 1.25rem;
+      font-size: 3.5rem;
+      color: var(--primary);
+      opacity: 0.6;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 1.25rem;
+      padding-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #7A6B9A;
+      font-size: 0.95rem;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .author-info span {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ========== RINCÓN DE LOS NIÑOS ========== */
+    .kids-corner {
+      background: linear-gradient(180deg, var(--bg-base) 0%, #FFF8F0 100%);
+    }
+
+    .emotion-wheel-wrapper {
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .emotion-wheel {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: conic-gradient(
+        #FFE08A 0deg 90deg,
+        #A8D4F0 90deg 180deg,
+        #F5A9A9 180deg 270deg,
+        #C5B0E0 270deg 360deg
+      );
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .emotion-wheel:hover {
+      transform: scale(1.03);
+    }
+
+    .emotion-wheel .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90px;
+      height: 90px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      font-size: 2rem;
+    }
+
+    .emotion-labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .emotion-btn {
+      padding: 0.7rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .emotion-btn:hover,
+    .emotion-btn.active {
+      border-color: var(--accent-warm);
+      background: #FFF8F0;
+    }
+
+    .emotion-advice {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .emotion-advice .mascot-mini {
+      width: 70px;
+      height: 70px;
+    }
+
+    .emotion-advice p {
+      font-size: 0.98rem;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    /* ========== FAQ ========== */
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.15rem 1.25rem;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .faq-question:hover {
+      background: #FAFAF8;
+    }
+
+    .faq-question .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .faq-item.open .faq-question .icon {
+      transform: rotate(45deg);
+      background: var(--accent-pink);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer-inner {
+      padding: 0 1.25rem 1.25rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ========== CONTACTO ========== */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item i {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5A9B7A;
+    }
+
+    .download-guide {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--accent-warm);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .download-guide a {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.6rem;
+      border: 2px solid #E8E4DE;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      background: var(--bg-base);
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+      padding-left: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(200, 230, 217, 0.4);
+    }
+
+    .form-group .field-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 2.35rem;
+      color: #B0AFA8;
+      transition: color var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus ~ .field-icon {
+      color: #7AB89A;
+    }
+
+    .form-group.error input,
+    .form-group.error textarea {
+      border-color: #E88;
+    }
+
+    .error-msg {
+      font-size: 0.8rem;
+      color: #C55;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .form-group.error .error-msg {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success .mascot-success {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 1rem;
+    }
+
+    .form-success h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success p {
+      color: var(--text-light);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #3D3D3D;
+      color: #E8E4DE;
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand .logo {
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      max-width: 280px;
+    }
+
+    .footer-links h4 {
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+      color: #fff;
+    }
+
+    .footer-links a {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+      transition: opacity var(--transition);
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .socials a:hover {
+      background: var(--primary);
+      color: var(--text);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* ========== WHATSAPP FLOTANTE ========== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.7rem;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+      z-index: 990;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+    }
+
+    .whatsapp-float.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .whatsapp-float:hover {
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.55);
+      animation: soft-vibrate 0.4s ease;
+    }
+
+    @keyframes soft-vibrate {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      25% { transform: translateY(0) rotate(-6deg); }
+      75% { transform: translateY(0) rotate(6deg); }
+    }
+
+    /* ========== ANIMACIONES FADE-UP ========== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RIPPLE (solo CTA principal) ========== */
+    .ripple {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      transform: scale(0);
+      animation: ripple-anim 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple-anim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* ========== CONFETI CANVAS ========== */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2000;
+      display: none;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (min-width: 640px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-cta {
+        display: inline-flex;
+      }
+      .hamburger {
+        display: none;
+      }
+      .hero-content {
+        flex-direction: row;
+        text-align: left;
+        gap: 3rem;
+      }
+      .hero-text {
+        flex: 1;
+      }
+      .hero-text p {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .hero-mascot {
+        width: 220px;
+        height: 220px;
+        flex-shrink: 0;
+      }
+      .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .contact-wrapper {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: start;
+      }
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .section {
+        padding: 5.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra de progreso de lectura -->
+  <div id="progress-bar"></div>
+
+  <!-- Overlay menú móvil -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header id="header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo">
+        <i class="fa-solid fa-heart" style="color:#F6D6E0;"></i>
+        Pequeños <span>Corazones</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#nosotros">Quiénes somos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#rincon">Rincón niños</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto" class="btn btn-primary nav-cta" style="padding:0.55rem 1.2rem;font-size:0.9rem;">Agendar</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#nosotros">Quiénes somos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#rincon">Rincón de los niños</a>
+    <a href="#faq">Preguntas frecuentes</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#contacto" class="btn btn-primary" style="margin-top:1rem;justify-content:center;">Agendar consulta</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg-shapes parallax-layer" id="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-text fade-up">
+        <h1>Un espacio seguro donde tu hijo puede expresarse y crecer con calma</h1>
+        <p>Acompañamos a las familias con profesionalismo y calidez. Terapia de juego, orientación a padres y evaluación emocional para niños y niñas.</p>
+        <a href="#contacto" class="btn btn-primary ripple" id="cta-hero">
+          <i class="fa-solid fa-calendar-check"></i>
+          Agendar consulta gratuita
+        </a>
+      </div>
+      <div class="hero-mascot fade-up" style="transition-delay:0.15s;">
+        <!-- Gatito mascota SVG estilo acuarela suave -->
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Cuerpo -->
+          <ellipse cx="100" cy="130" rx="55" ry="48" fill="#E8D5C4"/>
+          <!-- Cabeza -->
+          <circle cx="100" cy="85" r="48" fill="#F0E0D0"/>
+          <!-- Orejas -->
+          <path d="M60 55 L48 20 L78 48 Z" fill="#E8D5C4"/>
+          <path d="M140 55 L152 20 L122 48 Z" fill="#E8D5C4"/>
+          <path d="M62 52 L55 30 L72 48 Z" fill="#F6D6E0"/>
+          <path d="M138 52 L145 30 L128 48 Z" fill="#F6D6E0"/>
+          <!-- Ojos -->
+          <ellipse cx="82" cy="82" rx="8" ry="10" fill="#3D3D3D"/>
+          <ellipse cx="118" cy="82" rx="8" ry="10" fill="#3D3D3D"/>
+          <circle cx="84" cy="79" r="3" fill="#fff"/>
+          <circle cx="120" cy="79" r="3" fill="#fff"/>
+          <!-- Nariz -->
+          <ellipse cx="100" cy="95" rx="6" ry="4" fill="#F6D6E0"/>
+          <!-- Boca -->
+          <path d="M94 102 Q100 108 106 102" stroke="#3D3D3D" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Mejillas -->
+          <ellipse cx="68" cy="95" rx="10" ry="6" fill="#F6D6E0" opacity="0.7"/>
+          <ellipse cx="132" cy="95" rx="10" ry="6" fill="#F6D6E0" opacity="0.7"/>
+          <!-- Cola -->
+          <path d="M150 140 Q175 120 165 95" stroke="#E8D5C4" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <!-- Patitas -->
+          <ellipse cx="75" cy="168" rx="14" ry="10" fill="#E8D5C4"/>
+          <ellipse cx="125" cy="168" rx="14" ry="10" fill="#E8D5C4"/>
+          <!-- Corazón pequeño -->
+          <path d="M100 55 C100 48 90 45 90 52 C90 45 80 48 80 55 C80 65 100 75 100 75 C100 75 120 65 120 55 C120 48 110 45 110 52 C110 45 100 48 100 55 Z" fill="#F6D6E0" opacity="0.85" transform="translate(0,-8) scale(0.45) translate(100,40)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUIÉNES SOMOS ========== -->
+  <section class="section" id="nosotros">
+    <div class="container">
+      <h2 class="section-title fade-up">Quiénes somos</h2>
+      <p class="section-subtitle fade-up">Somos un equipo de tres profesionales unidas por la misma convicción: cada niño merece ser escuchado con respeto y acompañado con evidencia y cariño.</p>
+      
+      <div class="badges fade-up">
+        <span class="badge"><i class="fa-solid fa-check-circle"></i> Enfoque basado en evidencia</span>
+        <span class="badge"><i class="fa-solid fa-lock"></i> Confidencialidad garantizada</span>
+        <span class="badge"><i class="fa-solid fa-heart"></i> Espacio seguro y cálido</span>
+      </div>
+
+      <div class="team-grid">
+        <!-- Profesional 1 -->
+        <article class="team-card fade-up">
+          <img src="https://placehold.co/200x200/C8E6D9/3D3D3D?text=Psic%C3%B3loga+Infantil" alt="Foto de Ana Sofía Ramírez" class="team-photo" width="110" height="110">
+          <h3>Ana Sofía Ramírez</h3>
+          <p class="team-specialty">Terapia de juego</p>
+          <p class="team-meta">Cédula: 12345678 · 9 años de experiencia</p>
+          <p class="team-phrase">“El juego es el lenguaje natural de los niños. A través de él construimos confianza.”</p>
+        </article>
+        <!-- Profesional 2 -->
+        <article class="team-card fade-up" style="transition-delay:0.1s;">
+          <img src="https://placehold.co/200x200/E0D4F5/3D3D3D?text=Neuropsic%C3%B3loga" alt="Foto de Laura Méndez" class="team-photo" width="110" height="110">
+          <h3>Laura Méndez Ortega</h3>
+          <p class="team-specialty">Neuropsicología infantil</p>
+          <p class="team-meta">Cédula: 87654321 · 12 años de experiencia</p>
+          <p class="team-phrase">“Entender cómo aprende y siente cada niño nos permite acompañarlo mejor.”</p>
+        </article>
+        <!-- Profesional 3 -->
+        <article class="team-card fade-up" style="transition-delay:0.2s;">
+          <img src="https://placehold.co/200x200/FFD8B1/3D3D3D?text=Orientaci%C3%B3n+Familiar" alt="Foto de Valeria Cruz" class="team-photo" width="110" height="110">
+          <h3>Valeria Cruz Santos</h3>
+          <p class="team-specialty">Orientación familiar</p>
+          <p class="team-meta">Cédula: 11223344 · 7 años de experiencia</p>
+          <p class="team-phrase">“Cuando los padres se sienten seguros, los niños también encuentran calma.”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICIOS ========== -->
+  <section class="section section-alt" id="servicios">
+    <div class="container">
+      <h2 class="section-title fade-up">Nuestros servicios</h2>
+      <p class="section-subtitle fade-up">Tres caminos de acompañamiento pensados para las necesidades reales de tu familia.</p>
+
+      <div class="services-grid">
+        <article class="service-card fade-up">
+          <div class="service-icon">
+            <i class="fa-solid fa-puzzle-piece"></i>
+          </div>
+          <h3>Terapia de juego</h3>
+          <p>Espacio donde el niño expresa emociones, resuelve conflictos y desarrolla habilidades a través del juego simbólico y dirigido.</p>
+        </article>
+        <article class="service-card fade-up" style="transition-delay:0.1s;">
+          <div class="service-icon">
+            <i class="fa-solid fa-people-roof"></i>
+          </div>
+          <h3>Orientación a padres</h3>
+          <p>Herramientas prácticas y escucha empática para fortalecer el vínculo, manejar límites y acompañar las etapas de desarrollo.</p>
+        </article>
+        <article class="service-card fade-up" style="transition-delay:0.2s;">
+          <div class="service-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <h3>Evaluación emocional</h3>
+          <p>Valoración cuidadosa del estado emocional y conductual del niño para orientar el mejor plan de acompañamiento.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIOS ========== -->
+  <section class="section" id="testimonios">
+    <div class="container">
+      <h2 class="section-title fade-up">Lo que dicen las familias</h2>
+      <p class="section-subtitle fade-up">Historias reales de padres y madres que encontraron un espacio de confianza.</p>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card fade-up">
+          <p class="testimonial-text">Después de varias semanas de terapia de juego, mi hijo empezó a hablar de lo que le preocupaba en la escuela. Por fin sentimos que teníamos un mapa claro y alguien que nos escuchaba sin juzgar.</p>
+          <div class="testimonial-author">
+            <div class="avatar">M.R.</div>
+            <div class="author-info">
+              <strong>Mariana R.</strong>
+              <span>Mamá de Mateo, 6 años</span>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card fade-up" style="transition-delay:0.1s;">
+          <p class="testimonial-text">La orientación familiar nos dio herramientas concretas. Aprendimos a poner límites con calma y a validar las emociones de nuestra hija. El cambio en casa ha sido notable.</p>
+          <div class="testimonial-author">
+            <div class="avatar">J.L.</div>
+            <div class="author-info">
+              <strong>Javier L.</strong>
+              <span>Papá de Lucía, 8 años</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RINCÓN DE LOS NIÑOS ========== -->
+  <section class="section kids-corner" id="rincon">
+    <div class="container">
+      <h2 class="section-title fade-up">Rincón de los niños</h2>
+      <p class="section-subtitle fade-up">Elige una emoción y descubre un consejo amable. Ideal para explorar juntos en familia.</p>
+
+      <div class="emotion-wheel-wrapper fade-up">
+        <div class="emotion-wheel" id="emotion-wheel" aria-hidden="true">
+          <div class="center">😺</div>
+        </div>
+
+        <div class="emotion-labels">
+          <button class="emotion-btn" data-emotion="alegria">😊 Alegría</button>
+          <button class="emotion-btn" data-emotion="tristeza">😢 Tristeza</button>
+          <button class="emotion-btn" data-emotion="enfado">😠 Enfado</button>
+          <button class="emotion-btn" data-emotion="miedo">😨 Miedo</button>
+        </div>
+
+        <div class="emotion-advice" id="emotion-advice">
+          <div class="mascot-mini">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="42" r="28" fill="#F0E0D0"/>
+              <path d="M28 28 L20 8 L42 24 Z" fill="#E8D5C4"/>
+              <path d="M72 28 L80 8 L58 24 Z" fill="#E8D5C4"/>
+              <ellipse cx="40" cy="40" rx="5" ry="6" fill="#3D3D3D"/>
+              <ellipse cx="60" cy="40" rx="5" ry="6" fill="#3D3D3D"/>
+              <circle cx="41" cy="38" r="2" fill="#fff"/>
+              <circle cx="61" cy="38" r="2" fill="#fff"/>
+              <ellipse cx="50" cy="48" rx="4" ry="3" fill="#F6D6E0"/>
+              <path d="M46 53 Q50 57 54 53" stroke="#3D3D3D" stroke-width="1.5" fill="none"/>
+              <ellipse cx="32" cy="48" rx="6" ry="4" fill="#F6D6E0" opacity="0.7"/>
+              <ellipse cx="68" cy="48" rx="6" ry="4" fill="#F6D6E0" opacity="0.7"/>
+            </svg>
+          </div>
+          <p id="advice-text">Toca una emoción para recibir un consejo del gatito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section section-lilac" id="faq">
+    <div class="container">
+      <h2 class="section-title fade-up">Preguntas frecuentes</h2>
+      <p class="section-subtitle fade-up">Resolvemos las dudas más comunes de madres y padres que dan el primer paso.</p>
+
+      <div class="faq-list fade-up">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Es confidencial lo que se habla en las sesiones?
+            <span class="icon"><i class="fa-solid fa-plus" style="font-size:0.75rem;"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Sí. Todo lo que compartes tú o tu hijo queda protegido por el secreto profesional. Solo en casos excepcionales previstos por la ley (riesgo grave) se valoraría una comunicación, siempre con transparencia hacia la familia.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Cuánto dura una sesión y con qué frecuencia?
+            <span class="icon"><i class="fa-solid fa-plus" style="font-size:0.75rem;"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Las sesiones individuales suelen durar 45–50 minutos. La frecuencia se acuerda según las necesidades: al inicio es habitual una vez por semana y luego se va ajustando.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Cómo preparo a mi hijo para la primera consulta?
+            <span class="icon"><i class="fa-solid fa-plus" style="font-size:0.75rem;"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Usa un lenguaje sencillo y positivo: “Vas a conocer a una persona amable que ayuda a los niños a sentirse mejor”. No es necesario entrar en detalles clínicos. Nosotros nos encargamos de generar un ambiente seguro desde el primer encuentro.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Los padres participan en las sesiones?
+            <span class="icon"><i class="fa-solid fa-plus" style="font-size:0.75rem;"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Depende de la edad y del objetivo. En niños pequeños es frecuente incluir a los cuidadores. En orientación familiar el trabajo es directamente con los padres. Siempre te explicaremos el plan y el rol de cada uno.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Ofrecen la primera consulta gratuita?
+            <span class="icon"><i class="fa-solid fa-plus" style="font-size:0.75rem;"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Sí. La primera toma de contacto (presencial u online) es gratuita y sin compromiso. Sirve para conocernos, escuchar tu preocupación y orientarte sobre el mejor camino.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Atienden solo de forma presencial?
+            <span class="icon"><i class="fa-solid fa-plus" style="font-size:0.75rem;"></i></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Ofrecemos modalidad presencial en nuestro consultorio y también sesiones online cuando la situación lo permite y es terapéuticamente adecuado.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTO ========== -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <h2 class="section-title fade-up">Agenda tu consulta gratuita</h2>
+      <p class="section-subtitle fade-up">Cuéntanos un poco sobre lo que necesitas. Te responderemos en menos de 24 horas.</p>
+
+      <div class="contact-wrapper">
+        <div class="contact-info fade-up">
+          <h3>Estamos para acompañarte</h3>
+          <p>Elige el canal que te resulte más cómodo. Respondemos con calma y sin prisas.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Zona centro · Consultas presenciales y online</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>hola@pequenoscorazones.ejemplo</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>+52 55 0000 0000</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-clock"></i>
+              <span>Lun–Vie 9:00–19:00 · Sáb 10:00–14:00</span>
+            </div>
+          </div>
+          <div class="download-guide">
+            <i class="fa-solid fa-file-pdf" style="font-size:1.4rem;"></i>
+            <div>
+              <strong>Guía gratuita</strong><br>
+              <a href="#" id="download-guide">5 señales para saber cuándo buscar apoyo emocional</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card fade-up" style="transition-delay:0.1s;">
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Nombre completo</label>
+              <input type="text" id="name" name="name" placeholder="Tu nombre" required autocomplete="name">
+              <i class="fa-solid fa-user field-icon"></i>
+              <span class="error-msg">Por favor escribe tu nombre</span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Teléfono</label>
+              <input type="tel" id="phone" name="phone" placeholder="Tu número de contacto" required autocomplete="tel">
+              <i class="fa-solid fa-phone field-icon"></i>
+              <span class="error-msg">Introduce un teléfono válido</span>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required autocomplete="email">
+              <i class="fa-solid fa-envelope field-icon"></i>
+              <span class="error-msg">Introduce un correo válido</span>
+            </div>
+            <div class="form-group">
+              <label for="message">¿En qué podemos ayudarte?</label>
+              <textarea id="message" name="message" placeholder="Cuéntanos brevemente la situación (edad del niño, motivo de consulta…)" required></textarea>
+              <span class="error-msg">Escribe un mensaje corto</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-paper-plane"></i>
+              Enviar solicitud
+            </button>
+          </form>
+
+          <div class="form-success" id="form-success">
+            <div class="mascot-success">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="42" r="28" fill="#F0E0D0"/>
+                <path d="M28 28 L20 8 L42 24 Z" fill="#E8D5C4"/>
+                <path d="M72 28 L80 8 L58 24 Z" fill="#E8D5C4"/>
+                <ellipse cx="40" cy="40" rx="5" ry="6" fill="#3D3D3D"/>
+                <ellipse cx="60" cy="40" rx="5" ry="6" fill="#3D3D3D"/>
+                <circle cx="41" cy="38" r="2" fill="#fff"/>
+                <circle cx="61" cy="38" r="2" fill="#fff"/>
+                <ellipse cx="50" cy="48" rx="4" ry="3" fill="#F6D6E0"/>
+                <path d="M46 53 Q50 57 54 53" stroke="#3D3D3D" stroke-width="1.5" fill="none"/>
+                <path d="M35 30 Q50 20 65 30" stroke="#7AB89A" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>¡Mensaje recibido!</h3>
+            <p>Gracias por confiar en nosotros. Te contactaremos muy pronto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <i class="fa-solid fa-heart" style="color:#F6D6E0;"></i>
+            Pequeños Corazones
+          </div>
+          <p>Consultorio de atención infantil. Acompañamos a niños y familias con profesionalismo y calidez.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Enlaces</h4>
+          <a href="#nosotros">Quiénes somos</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#faq">Preguntas frecuentes</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="#">Aviso de privacidad</a>
+          <a href="#">Términos de uso</a>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Pequeños Corazones · Todos los derechos reservados
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/525500000000" class="whatsapp-float" id="whatsapp-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Canvas confeti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    // ========== PROGRESS BAR ==========
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+    });
+
+    // ========== HEADER STICKY ==========
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ========== MENÚ MÓVIL ==========
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const overlay = document.getElementById('overlay');
+
+    function closeMenu() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('open');
+      if (isOpen) {
+        closeMenu();
+      } else {
+        hamburger.classList.add('active');
+        mobileMenu.classList.add('open');
+        overlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    overlay.addEventListener('click', closeMenu);
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // ========== FADE-UP CON INTERSECTION OBSERVER ==========
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ========== WHATSAPP FLOAT ==========
+    const waFloat = document.getElementById('whatsapp-float');
+    setTimeout(() => waFloat.classList.add('visible'), 1200);
+
+    // ========== PARALLAX SUAVE (solo hero, desktop) ==========
+    const heroShapes = document.getElementById('hero-shapes');
+    if (window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) {
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        if (scrolled < window.innerHeight) {
+          heroShapes.style.transform = `translateY(${scrolled * 0.18}px)`;
+        }
+      });
+    }
+
+    // ========== RIPPLE EN CTA PRINCIPAL ==========
+    const ctaHero = document.getElementById('cta-hero');
+    ctaHero.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple-effect');
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
+    // ========== RULETA DE EMOCIONES ==========
+    const adviceData = {
+      alegria: 'Cuando sientes alegría, ¡compártela! Abraza a alguien, dibuja o salta. La alegría crece cuando la regalas.',
+      tristeza: 'Está bien estar triste. Puedes llorar, abrazar a un peluche o contarle a alguien de confianza. Después de la lluvia sale el sol.',
+      enfado: 'El enfado es una señal. Respira profundo tres veces, aprieta un cojín o dibuja lo que sientes. Luego podrás hablar con calma.',
+      miedo: 'El miedo nos protege, pero a veces exagera. Nombra lo que te asusta, pide la mano de un adulto y da un pasito pequeño.'
+    };
+
+    const adviceText = document.getElementById('advice-text');
+    const emotionBtns = document.querySelectorAll('.emotion-btn');
+
+    emotionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        emotionBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.dataset.emotion;
+        adviceText.textContent = adviceData[key];
+      });
+    });
+
+    // También al hacer click en la ruleta (ciclo)
+    const emotions = ['alegria', 'tristeza', 'enfado', 'miedo'];
+    let emotionIndex = 0;
+    document.getElementById('emotion-wheel').addEventListener('click', () => {
+      emotionIndex = (emotionIndex + 1) % emotions.length;
+      const key = emotions[emotionIndex];
+      emotionBtns.forEach(b => b.classList.toggle('active', b.dataset.emotion === key));
+      adviceText.textContent = adviceData[key];
+    });
+
+    // ========== FAQ ACORDEÓN ==========
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        
+        // Cerrar otros
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ========== FORMULARIO + CONFETI ==========
+    const form = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validatePhone(phone) {
+      return phone.replace(/\D/g, '').length >= 8;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const name = form.name;
+      const phone = form.phone;
+      const email = form.email;
+      const message = form.message;
+
+      // Reset
+      [name, phone, email, message].forEach(f => f.parentElement.classList.remove('error'));
+
+      if (!name.value.trim()) {
+        name.parentElement.classList.add('error');
+        valid = false;
+      }
+      if (!validatePhone(phone.value)) {
+        phone.parentElement.classList.add('error');
+        valid = false;
+      }
+      if (!validateEmail(email.value)) {
+        email.parentElement.classList.add('error');
+        valid = false;
+      }
+      if (!message.value.trim()) {
+        message.parentElement.classList.add('error');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Éxito
+      form.style.display = 'none';
+      formSuccess.classList.add('show');
+      launchConfetti();
+      form.reset();
+    });
+
+    // Confeti simple
+    function launchConfetti() {
+      canvas.style.display = 'block';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#C8E6D9', '#E0D4F5', '#FFD8B1', '#F6D6E0', '#7AB89A'];
+
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 3 + 2,
+          tilt: Math.random() * 10 - 5,
+          tiltSpeed: Math.random() * 0.1 + 0.05
+        });
+      }
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.speed;
+          p.tilt += p.tiltSpeed;
+          ctx.beginPath();
+          ctx.ellipse(p.x + Math.sin(p.tilt) * 8, p.y, p.r, p.r * 0.6, p.tilt, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+        frame++;
+        if (frame < 120) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      draw();
+    }
+
+    // Guía descargable (simulada)
+    document.getElementById('download-guide').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('¡Gracias! En una versión real aquí se descargaría el PDF “5 señales para saber cuándo buscar apoyo emocional para tu hijo”.');
+    });
+  </script>
+</body>
+</html>
