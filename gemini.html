@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultorio de Atención Psicológica Infantil | Acompañamiento Profesional a Familias</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Espacio especializado en atención psicológica infantil, evaluación y orientación a madres, padres y cuidadores desde un enfoque profesional, humano y basado en evidencia.">
+  <meta name="keywords" content="psicología infantil, psicólogo para niños, atención psicológica infantil, orientación a padres, evaluación psicológica infantil, salud mental niños">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Consultorio de Atención Psicológica Infantil">
+  <meta property="og:description" content="Un espacio seguro para crecer, comprender y sentirse mejor. Acompañamiento profesional y humano para niños y sus familias.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.consultoriopsicologicoinfantil.com">
+
+  <!-- Google Fonts: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       00. CSS VARIABLES & SYSTEM DESIGN
+       ========================================================================== */
+    :root {
+      /* Palette based on brand identity guidelines */
+      --clr-mint: #C8E6D9;
+      --clr-mint-light: #F0F9F5;
+      --clr-peach: #FFD8B1;
+      --clr-peach-light: #FFF5EC;
+      --clr-lilac: #E0D4F5;
+      --clr-lilac-light: #F6F2FC;
+      --clr-pink: #F4C7D7;
+      --clr-pink-light: #FDF4F7;
+      
+      --clr-white: #FFFFFF;
+      --clr-bg-alt: #FAFAF9;
+      --clr-text-main: #374151;
+      --clr-text-muted: #6B7280;
+      --clr-heading: #1F2937;
+      
+      --clr-primary: #5B8C7B;
+      --clr-primary-hover: #497163;
+      --clr-accent-peach: #E58E52;
+      
+      --font-main: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --shadow-modal: 0 20px 40px rgba(0, 0, 0, 0.15);
+      
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.3s ease;
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      
+      --container-max: 1200px;
+    }
+
+    /* Reset & Base Settings */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--clr-text-main);
+      background-color: var(--clr-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessibility Focus Styles */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--clr-primary);
+      outline-offset: 3px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      color: var(--clr-heading);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+    h3 { font-size: clamp(1.3rem, 2.5vw, 1.6rem); }
+    p { font-size: 1.05rem; color: var(--clr-text-main); }
+    
+    .text-muted { color: var(--clr-text-muted); }
+    .text-center { text-align: center; }
+
+    /* Layout Components */
+    .container {
+      width: 90%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-bg-alt {
+      background-color: var(--clr-bg-alt);
+    }
+    
+    .section-bg-mint {
+      background-color: var(--clr-mint-light);
+    }
+
+    .section-bg-lilac {
+      background-color: var(--clr-lilac-light);
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      text-align: center;
+    }
+
+    .section-header p {
+      margin-top: 12px;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .badge-mint { background: var(--clr-mint); color: #2D5244; }
+    .badge-peach { background: var(--clr-peach); color: #8C4717; }
+    .badge-lilac { background: var(--clr-lilac); color: #4B317A; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-main);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition-fast);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary {
+      background-color: var(--clr-primary);
+      color: var(--clr-white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--clr-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(91, 140, 123, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: var(--clr-white);
+      color: var(--clr-text-main);
+      border-color: #E5E7EB;
+    }
+
+    .btn-secondary:hover {
+      background-color: #F9FAFB;
+      border-color: var(--clr-primary);
+      color: var(--clr-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: var(--clr-white);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1DA851;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+    }
+
+    /* Scroll Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--clr-mint), var(--clr-peach), var(--clr-lilac));
+      width: 0%;
+      z-index: 1001;
+      transition: width 0.1s;
+    }
+
+    /* Mouse Follower Star */
+    .magic-star {
+      position: fixed;
+      pointer-events: none;
+      width: 20px;
+      height: 20px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.1s linear;
+    }
+
+    /* ==========================================================================
+       01. HEADER & NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all var(--transition-normal);
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 12px 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--clr-heading);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--clr-mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--clr-text-main);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color var(--transition-fast);
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--clr-primary);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--clr-primary);
+      border-radius: 2px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* ==========================================================================
+       02. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: 150px;
+      padding-bottom: 90px;
+      background: linear-gradient(180deg, #F8FAF9 0%, #FFFFFF 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--clr-text-muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card-frame {
+      width: 100%;
+      max-width: 480px;
+      height: 420px;
+      background-color: var(--clr-mint-light);
+      border-radius: 40px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 35px rgba(200, 230, 217, 0.4);
+    }
+
+    .hero-illustration {
+      width: 85%;
+      height: auto;
+      z-index: 2;
+    }
+
+    /* Abstract Organic Shapes Floating */
+    .shape-blob-1 {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      background: var(--clr-peach);
+      border-radius: 50%;
+      opacity: 0.7;
+      filter: blur(10px);
+    }
+
+    .shape-blob-2 {
+      position: absolute;
+      bottom: -30px;
+      left: -20px;
+      width: 150px;
+      height: 150px;
+      background: var(--clr-lilac);
+      border-radius: 50%;
+      opacity: 0.6;
+      filter: blur(15px);
+    }
+
+    /* ==========================================================================
+       03. TRUST INDICATORS (PROPUESTA DE VALOR)
+       ========================================================================== */
+    .trust-strip {
+      padding: 40px 0;
+      background-color: var(--clr-white);
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      transition: transform var(--transition-fast);
+    }
+
+    .trust-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .trust-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-item:nth-child(1) .trust-icon { background: var(--clr-mint); }
+    .trust-item:nth-child(2) .trust-icon { background: var(--clr-peach); }
+    .trust-item:nth-child(3) .trust-icon { background: var(--clr-lilac); }
+    .trust-item:nth-child(4) .trust-icon { background: var(--clr-pink); }
+
+    .trust-text h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .trust-text p {
+      font-size: 0.9rem;
+      color: var(--clr-text-muted);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       04. SERVICIOS (¿CÓMO PODEMOS AYUDAR?)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .service-card {
+      background: var(--clr-white);
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--clr-mint);
+    }
+
+    .service-icon-wrapper {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background-color: var(--clr-mint-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--clr-text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .service-link {
+      color: var(--clr-primary);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .service-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       05. NECESIDADES (¿CUÁNDO BUSCAR APOYO?)
+       ========================================================================== */
+    .situations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .situation-chip {
+      background-color: var(--clr-white);
+      border: 1px solid #E5E7EB;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .situation-chip:hover {
+      background-color: var(--clr-peach-light);
+      border-color: var(--clr-peach);
+      transform: translateY(-2px);
+    }
+
+    .situation-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--clr-accent-peach);
+      flex-shrink: 0;
+    }
+
+    .note-box {
+      background-color: var(--clr-lilac-light);
+      border-left: 4px solid #A885E4;
+      padding: 20px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .note-box p {
+      font-size: 0.95rem;
+      color: #4B317A;
+    }
+
+    /* ==========================================================================
+       06. CONOCE AL EQUIPO
+       ========================================================================== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .team-card {
+      background-color: var(--clr-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid #E5E7EB;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .team-img-placeholder {
+      width: 100%;
+      height: 260px;
+      background-color: var(--clr-mint-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-primary);
+      position: relative;
+    }
+
+    .team-img-placeholder svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.7;
+    }
+
+    .team-card-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .team-role {
+      color: var(--clr-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+
+    }
+
+    .team-bio {
+      font-size: 0.95rem;
+      color: var(--clr-text-muted);
+      margin: 12px 0 20px 0;
+      line-height: 1.5;
+    }
+
+    .team-specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .spec-tag {
+      background-color: var(--clr-bg-alt);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--clr-text-main);
+    }
+
+    .team-cedula {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px dashed #E5E7EB;
+    }
+
+    /* ==========================================================================
+       07. NUESTRO ENFOQUE & PROCESO DE ATENCIÓN
+       ========================================================================== */
+    .approach-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      position: relative;
+    }
+
+    .step-card {
+      background-color: var(--clr-white);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border-top: 4px solid var(--clr-mint);
+      position: relative;
+    }
+
+    .step-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--clr-mint);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .process-item {
+      background: var(--clr-white);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid #E5E7EB;
+      position: relative;
+    }
+
+    .process-step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--clr-peach);
+      color: #8C4717;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       08. TESTIMONIOS
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background-color: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #F3F4F6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-icon {
+      color: var(--clr-pink);
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      color: var(--clr-text-main);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--clr-pink-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #B8426C;
+    }
+
+    /* ==========================================================================
+       09. RINCÓN DE LOS NIÑOS (INTERACTIVE EMOTION EXPLORER)
+       ========================================================================== */
+    .kids-corner {
+      background-color: #FFFDF9;
+      border: 2px dashed var(--clr-peach);
+      border-radius: 32px;
+      padding: 48px 32px;
+      margin-top: 20px;
+    }
+
+    .emotions-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .emotion-btn {
+      background-color: var(--clr-white);
+      border: 2px solid #E5E7EB;
+      border-radius: var(--radius-pill);
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+      font-family: var(--font-main);
+    }
+
+    .emotion-btn:hover, .emotion-btn.active {
+      border-color: var(--clr-accent-peach);
+      background-color: var(--clr-peach-light);
+      transform: scale(1.05);
+    }
+
+    .emotion-display {
+      background-color: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #F3F4F6;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emotion-display-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .emotion-display h4 {
+      font-size: 1.4rem;
+      color: var(--clr-heading);
+      margin-bottom: 8px;
+    }
+
+    .emotion-display p {
+      font-size: 1rem;
+      color: var(--clr-text-main);
+    }
+
+    /* ==========================================================================
+       10. PREGUNTAS FRECUENTES (FAQ ACCORDION)
+       ========================================================================== */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background-color: var(--clr-white);
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .faq-item:hover {
+      border-color: var(--clr-mint);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      font-family: var(--font-main);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--clr-heading);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--clr-bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+      background: var(--clr-mint);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      padding: 0 24px;
+      background-color: var(--clr-white);
+    }
+
+    .faq-answer-content {
+      padding-bottom: 20px;
+      color: var(--clr-text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       11. FORMULARIO & CONTACTO
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contact-info-box {
+      background-color: var(--clr-mint-light);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--clr-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-primary);
+      flex-shrink: 0;
+    }
+
+    .contact-form-box {
+      background: var(--clr-white);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hover);
+      border: 1px solid #E5E7EB;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-main);
+      font-size: 1rem;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--clr-primary);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+    }
+
+    .checkbox-group input {
+      margin-top: 3px;
+    }
+
+    .form-success-msg {
+      display: none;
+      background-color: var(--clr-mint);
+      color: #1F4236;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Maps Placeholder Box */
+    .map-box {
+      width: 100%;
+      height: 200px;
+      background-color: #E5E7EB;
+      border-radius: var(--radius-md);
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-text-muted);
+      font-weight: 600;
+      border: 2px dashed #D1D5DB;
+    }
+
+    /* Downloadable Free Resource Banner */
+    .download-banner {
+      background: linear-gradient(135deg, var(--clr-lilac-light) 0%, var(--clr-peach-light) 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 60px;
+      border: 1px solid var(--clr-lilac);
+    }
+
+    /* ==========================================================================
+       12. FLOATING WHATSAPP & FOOTER
+       ========================================================================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      text-decoration: none;
+      transition: transform var(--transition-fast);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 70px;
+      background-color: var(--clr-heading);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+    }
+
+    footer {
+      background-color: var(--clr-heading);
+      color: #9CA3AF;
+      padding: 60px 0 30px 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      color: var(--clr-white);
+      margin-bottom: 12px;
+    }
+
+    .footer-links h4 {
+      color: var(--clr-white);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #9CA3AF;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--clr-white);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .disclaimer-text {
+      margin-top: 8px;
+      color: #6B7280;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--clr-white);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 90%;
+      box-shadow: var(--shadow-modal);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--clr-white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .download-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion Rules */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .magic-star { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <!-- Subtle Cursor Trail Element (Decorative) -->
+  <svg class="magic-star" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#FFD8B1"/>
+  </svg>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D5244" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+            <path d="M12 12L2.5 7.5"></path>
+            <path d="M12 12v9.5"></path>
+          </svg>
+        </div>
+        <span id="data-clinic-name">Consultorio Infantil</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú de navegación">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#cuando-buscar-apoyo">¿Cuándo acudir?</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#enfoque">Enfoque</a></li>
+          <li><a href="#rincon-ninos">Espacio Niños</a></li>
+          <li><a href="#faq">Preguntas</a></li>
+          <li><a href="#contacto" class="btn btn-primary" style="padding: 8px 20px; color: white;">Pedir Cita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge badge-mint">Espacio seguro y profesional</span>
+          <h1>Un espacio seguro para crecer, comprender y sentirse mejor.</h1>
+          <p>Atención psicológica infantil y acompañamiento a familias, desde un enfoque profesional, humano y basado en evidencia.</p>
+          <div class="hero-ctas">
+            <a href="#contacto" class="btn btn-primary">Solicitar una cita</a>
+            <a href="#enfoque" class="btn btn-secondary">Conocer nuestro proceso</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="shape-blob-1"></div>
+          <div class="shape-blob-2"></div>
+          <div class="hero-card-frame">
+            <!-- Warm Child-Friendly Illustration SVG -->
+            <svg class="hero-illustration" viewBox="0 0 400 350" fill="none">
+              <!-- Background Friendly Sun & Clouds -->
+              <circle cx="80" cy="70" r="35" fill="#FFD8B1" />
+              <path d="M50 140 Q 65 120 90 130 T 130 140 Z" fill="#FFFFFF" opacity="0.9" />
+              <!-- Little Cute Mascot Cat / Friendly Iconography -->
+              <rect x="140" y="160" width="120" height="130" rx="30" fill="#E0D4F5"/>
+              <!-- Cat ears -->
+              <polygon points="150,160 170,120 185,160" fill="#E0D4F5"/>
+              <polygon points="215,160 230,120 250,160" fill="#E0D4F5"/>
+              <polygon points="155,155 170,130 180,155" fill="#F4C7D7"/>
+              <polygon points="220,155 230,130 242,155" fill="#F4C7D7"/>
+              <!-- Cat face -->
+              <circle cx="180" cy="195" r="5" fill="#374151"/>
+              <circle cx="220" cy="195" r="5" fill="#374151"/>
+              <polygon points="200,205 195,212 205,212" fill="#F4C7D7"/>
+              <path d="M190 220 Q 200 226 210 220" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+              <!-- Crayon Heart -->
+              <path d="M290 90 C 290 70, 310 60, 325 85 C 340 60, 360 70, 360 90 C 360 110, 325 130, 325 140 C 325 130, 290 110, 290 90 Z" fill="#F4C7D7"/>
+              <!-- Star accent -->
+              <path d="M100 250 L104 260 L115 261 L107 268 L109 279 L100 273 L91 279 L93 268 L85 261 L96 260 Z" fill="#C8E6D9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. TRUST INDICATORS -->
+    <section class="trust-strip">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D5244" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="trust-text">
+              <h4>Atención Especializada</h4>
+              <p>Enfoque único en infancia, desarrollo y adolescencia.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8C4717" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="trust-text">
+              <h4>Basado en Evidencia</h4>
+              <p>Intervenciones sustentadas en la ciencia psicológica actual.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B317A" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="trust-text">
+              <h4>Espacio Confidencial</h4>
+              <p>Un entorno seguro y altamente respetuoso para la familia.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B8426C" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="trust-text">
+              <h4>Acompañamiento Familiar</h4>
+              <p>Los padres forman parte activa y guiada del proceso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SERVICIOS -->
+    <section id="servicios" class="section-bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-peach">¿Cómo podemos ayudar?</span>
+          <h2>Servicios adaptados a cada etapa del desarrollo</h2>
+          <p>Ofrecemos diferentes modalidades de intervención diseñadas para responder a las necesidades particulares de cada menor y su entorno.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Servicio 1 -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrapper" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B8C7B" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20 12a8 8 0 1 0-8 8"/></svg>
+              </div>
+              <h3>Atención Psicológica Infantil</h3>
+              <p>Espacio terapéutico adaptado a la edad y necesidades de cada niño, utilizando recursos lúdicos y expresivos adecuados para favorecer la comprensión y regulación emocional.</p>
+            </div>
+            <a href="#contacto" class="service-link">Conocer más <span aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- Servicio 2 -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrapper" style="background-color: var(--clr-peach-light);" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E58E52" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <h3>Orientación a Padres y Cuidadores</h3>
+              <p>Acompañamiento especializado para comprender situaciones familiares o conductuales, brindando pautas prácticas y herramientas para acompañar mejor el crecimiento de los hijos.</p>
+            </div>
+            <a href="#contacto" class="service-link">Conocer más <span aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- Servicio 3 -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrapper" style="background-color: var(--clr-lilac-light);" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A885E4" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3>Evaluación Psicológica</h3>
+              <p>Proceso integral orientado a comprender las necesidades emocionales, del desarrollo, del aprendizaje o del comportamiento para trazar una guía de apoyo clara y efectiva.</p>
+            </div>
+            <a href="#contacto" class="service-link">Conocer más <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ¿CUÁNDO BUSCAR APOYO? -->
+    <section id="cuando-buscar-apoyo">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-lilac">Orientación para familias</span>
+          <h2>A veces pedir ayuda también es una forma de cuidar</h2>
+          <p>Identificar a tiempo pequeños cambios o dificultades nos permite brindar herramientas tempranas para el bienestar del niño.</p>
+        </div>
+
+        <div class="situations-grid">
+          <div class="situation-chip"><span class="situation-dot"></span> Cambios en el comportamiento</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Dificultades para expresar emociones</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Ansiedad o preocupaciones frecuentes</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Problemas de adaptación escolar</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Cambios familiares importantes o duelos</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Dificultades para relacionarse o hacer amigos</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Baja autoestima o inseguridad</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Dificultades para dormir o pesadillas</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Manejo de emociones muy intensas o rabietas</div>
+          <div class="situation-chip"><span class="situation-dot"></span> Retos en la crianza cotidiana</div>
+        </div>
+
+        <div class="note-box">
+          <p><strong>Nota importante para padres:</strong> Estas situaciones no significan necesariamente que exista un problema psicológico o un trastorno. Una valoración profesional oportuna ayuda a comprender mejor lo que está ocurriendo y a responder con empatía y claridad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CONOCE AL EQUIPO -->
+    <section id="equipo" class="section-bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-mint">Equipo Profesional</span>
+          <h2>Conoce a quienes acompañarán este proceso</h2>
+          <p>Nuestro equipo está integrado por profesionales especializadas y comprometidas con el bienestar emocional de la infancia.</p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Card 1 -->
+          <article class="team-card">
+            <div class="team-img-placeholder" aria-label="Fotografía profesional">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span style="font-size: 0.85rem; margin-top: 8px;">[FOTO_PROFESIONAL_1]</span>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role" id="prof1-title">Psicóloga Infantil</span>
+              <h3 id="prof1-name">[Nombre Profesional 1]</h3>
+              <p class="team-bio" id="prof1-bio">Apasionada por acompañar la regulación emocional en las primeras etapas del desarrollo a través del juego y la escucha empática.</p>
+              <div class="team-specialties">
+                <span class="spec-tag">Infancia</span>
+                <span class="spec-tag">Emociones</span>
+                <span class="spec-tag">Crianza Consciente</span>
+              </div>
+              <div class="team-cedula">Cédula Profesional: <span id="prof1-cedula">[CÉDULA_PROFESIONAL_1]</span></div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="team-card">
+            <div class="team-img-placeholder" style="background-color: var(--clr-peach-light); color: var(--clr-accent-peach);" aria-label="Fotografía profesional">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span style="font-size: 0.85rem; margin-top: 8px;">[FOTO_PROFESIONAL_2]</span>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role" style="color: var(--clr-accent-peach);" id="prof2-title">Psicóloga / Especialista</span>
+              <h3 id="prof2-name">[Nombre Profesional 2]</h3>
+              <p class="team-bio" id="prof2-bio">Especializada en el acompañamiento a padres, orientación familiar y herramientas conductuales positivas.</p>
+              <div class="team-specialties">
+                <span class="spec-tag">Adolescencia</span>
+                <span class="spec-tag">Orientación Familiar</span>
+                <span class="spec-tag">Conducta</span>
+              </div>
+              <div class="team-cedula">Cédula Profesional: <span id="prof2-cedula">[CÉDULA_PROFESIONAL_2]</span></div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="team-card">
+            <div class="team-img-placeholder" style="background-color: var(--clr-lilac-light); color: #A885E4;" aria-label="Fotografía profesional">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span style="font-size: 0.85rem; margin-top: 8px;">[FOTO_PROFESIONAL_3]</span>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role" style="color: #A885E4;" id="prof3-title">Psicóloga Infantil / Evaluadora</span>
+              <h3 id="prof3-name">[Nombre Profesional 3]</h3>
+              <p class="team-bio" id="prof3-bio">Enfocada en diagnósticos oportunos del desarrollo y estrategias psicopedagógicas individualizadas.</p>
+              <div class="team-specialties">
+                <span class="spec-tag">Evaluación</span>
+                <span class="spec-tag">Desarrollo</span>
+                <span class="spec-tag">Aprendizaje</span>
+              </div>
+              <div class="team-cedula">Cédula Profesional: <span id="prof3-cedula">[CÉDULA_PROFESIONAL_3]</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. NUESTRO ENFOQUE & PROCESO DE ATENCIÓN -->
+    <section id="enfoque">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-peach">Forma de Trabajo</span>
+          <h2>Cada niño tiene su propia historia</h2>
+          <p>Adaptamos el proceso respetando la edad, personalidad, ritmo y contexto singular de cada familia.</p>
+        </div>
+
+        <!-- 3 Pilares -->
+        <div class="approach-steps">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Escuchamos</h3>
+            <p>Conocemos al niño y a su familia sin juicios, creando un clima de confianza mutua para comprender lo que ocurre.</p>
+          </div>
+          <div class="step-card" style="border-top-color: var(--clr-peach);">
+            <div class="step-number" style="color: var(--clr-accent-peach);">02</div>
+            <h3>Comprendemos</h3>
+            <p>Identificamos necesidades, fortalezas y metas claras de acompañamiento adaptadas a su momento del desarrollo.</p>
+          </div>
+          <div class="step-card" style="border-top-color: var(--clr-lilac);">
+            <div class="step-number" style="color: #A885E4;">03</div>
+            <h3>Acompañamos</h3>
+            <p>Construimos herramientas prácticas y estrategias compartidas para potenciar el bienestar emocional en casa y la escuela.</p>
+          </div>
+        </div>
+
+        <!-- Proceso de Atención Paso a Paso -->
+        <div style="margin-top: 80px;">
+          <h3 class="text-center" style="margin-bottom: 30px;">¿Qué sucede después de contactarnos?</h3>
+          <div class="process-timeline">
+            <div class="process-item">
+              <div class="process-step-badge">1</div>
+              <h4>Primer Contacto</h4>
+              <p class="text-muted" style="font-size: 0.9rem;">La familia se comunica por teléfono o WhatsApp para solicitar información.</p>
+            </div>
+            <div class="process-item">
+              <div class="process-step-badge">2</div>
+              <h4>Conocemos el caso</h4>
+              <p class="text-muted" style="font-size: 0.9rem;">Recopilamos datos generales para asignar a la especialista adecuada.</p>
+            </div>
+            <div class="process-item">
+              <div class="process-step-badge">3</div>
+              <h4>Primera Sesión</h4>
+              <p class="text-muted" style="font-size: 0.9rem;">Entrevista inicial previa con padres para profundizar en los motivos de consulta.</p>
+            </div>
+            <div class="process-item">
+              <div class="process-step-badge">4</div>
+              <h4>Plan de Acompañamiento</h4>
+              <p class="text-muted" style="font-size: 0.9rem;">Definimos metas compartidas y frecuencia de las sesiones terapéuticas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. TESTIMONIOS -->
+    <section class="section-bg-lilac">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-lilac">Experiencias</span>
+          <h2>Lo que dicen las familias</h2>
+          <p>La confianza depositada por madres y padres es el pilar fundamental de nuestro trabajo.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">[Testimonio real de una madre sobre cómo el acompañamiento ayudó a su hijo a expresar sus emociones de forma más tranquila.]</p>
+            <div class="author-info">
+              <div class="author-avatar">M.G.</div>
+              <div>
+                <strong style="display: block; font-size: 0.95rem;">Mamá de paciente (7 años)</strong>
+                <span class="text-muted" style="font-size: 0.85rem;">[Testimonio editable]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">[Testimonio real de un padre resaltando la empatía del equipo y las pautas claras que recibieron para la crianza.]</p>
+            <div class="author-info">
+              <div class="author-avatar" style="background-color: var(--clr-mint-light); color: var(--clr-primary);">R.L.</div>
+              <div>
+                <strong style="display: block; font-size: 0.95rem;">Papá de paciente (10 años)</strong>
+                <span class="text-muted" style="font-size: 0.85rem;">[Testimonio editable]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">[Testimonio de una familia sobre el proceso de evaluación y el cambio positivo en la dinámica del hogar.]</p>
+            <div class="author-info">
+              <div class="author-avatar" style="background-color: var(--clr-peach-light); color: var(--clr-accent-peach);">C.S.</div>
+              <div>
+                <strong style="display: block; font-size: 0.95rem;">Tautora legal (5 años)</strong>
+                <span class="text-muted" style="font-size: 0.85rem;">[Testimonio editable]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. RINCÓN DE LOS NIÑOS (INTERACTIVE EXPLORER) -->
+    <section id="rincon-ninos">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-peach">Espacio Lúdico Educativo</span>
+          <h2>Un pequeño rincón para explorar lo que sentimos</h2>
+          <p>Las emociones no son buenas ni malas; todas nos dicen algo importante sobre nosotros mismos.</p>
+        </div>
+
+        <div class="kids-corner">
+          <h3 class="text-center">¿Cómo te sientes hoy? Haz clic en una emoción:</h3>
+          
+          <div class="emotions-flex" id="emotions-buttons">
+            <button class="emotion-btn" data-emotion="alegria">😊 Alegría</button>
+            <button class="emotion-btn" data-emotion="tristeza">😢 Tristeza</button>
+            <button class="emotion-btn active" data-emotion="enojo">😡 Enojo</button>
+            <button class="emotion-btn" data-emotion="miedo">😨 Miedo</button>
+            <button class="emotion-btn" data-emotion="calma">😌 Calma</button>
+            <button class="emotion-btn" data-emotion="confusion">😕 Confusión</button>
+          </div>
+
+          <!-- Interactive Card Output -->
+          <div class="emotion-display" id="emotion-card">
+            <div class="emotion-display-icon" id="emo-icon">😡</div>
+            <h4 id="emo-title">ENOJO</h4>
+            <p id="emo-desc">El enojo nos avisa que algo no nos gusta o nos parece injusto. Podemos hacer una pausa, respirar hondo y contarle a un adulto de confianza cómo nos sentimos.</p>
+          </div>
+
+          <p class="text-center text-muted" style="font-size: 0.85rem; margin-top: 24px;">
+            * Esta interacción es un recurso didáctico y recreativo para niños y familias, no constituye una herramienta de diagnóstico clínico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="section-bg-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-mint">Resolviendo Dudas</span>
+          <h2>Preguntas Frecuentes</h2>
+          <p>Respuestas claras a las inquietudes más comunes antes de iniciar un proceso psicológico.</p>
+        </div>
+
+        <div class="faq-container">
+          <!-- FAQ Item 1 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              ¿A partir de qué edad atienden en el consultorio?
+              <span class="faq-icon" aria-hidden="true">↓</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                [Contenido editable del consultorio: Atendemos a niñas, niños y adolescentes desde la primera infancia hasta los 17 años, adecuando las técnicas según el desarrollo evolutivo].
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              ¿Los padres o tutores participan en las sesiones?
+              <span class="faq-icon" aria-hidden="true">↓</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                [Contenido editable: Sí. La primera sesión se realiza habitualmente con los padres o tutores para conocer el motivo de consulta. Posteriormente se realizan sesiones periódicas de seguimiento parental].
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              ¿Cuánto dura cada sesión?
+              <span class="faq-icon" aria-hidden="true">↓</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                [Contenido editable: Las sesiones individuales tienen una duración habitual de 45 a 50 minutos].
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              ¿Cómo sé si mi hijo realmente necesita atención psicológica?
+              <span class="faq-icon" aria-hidden="true">↓</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                [Contenido editable: Cuando observas cambios persistentes en el estado de ánimo, comportamiento, rendimiento escolar o al manifestar malestar emocional que interfiera en su bienestar cotidiano].
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              ¿La primera entrevista es únicamente con los padres?
+              <span class="faq-icon" aria-hidden="true">↓</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                [Contenido editable: Sí, recomendamos tener una primera sesión previa con los adultos responsables para hablar con apertura sobre la historia de vida del menor].
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 6 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              ¿Brindan modalidades de atención presencial y en línea?
+              <span class="faq-icon" aria-hidden="true">↓</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                [Contenido editable: Ofrecemos atención presencial en nuestras instalaciones adaptadas y orientación parental online según la necesidad].
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 7 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              ¿Cómo puedo agendar una primera cita?
+              <span class="faq-icon" aria-hidden="true">↓</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                [Contenido editable: Puedes enviarnos un mensaje por WhatsApp o completar el formulario directo en esta página web].
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA FINAL MINIMALISTA -->
+    <section class="section-bg-mint" style="text-align: center; padding: 70px 0;">
+      <div class="container" style="max-width: 750px;">
+        <h2>No tienes que tener todas las respuestas para pedir orientación</h2>
+        <p style="margin: 20px 0 32px 0;">Si algo está preocupándote sobre tu hijo, podemos ayudarte a comprender mejor la situación y explorar juntos cuál puede ser el siguiente paso.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="#contacto" class="btn btn-primary">Agendar una cita</a>
+          <a href="https://wa.me/[NUMERO_WHATSAPP]" target="_blank" rel="noopener" class="btn btn-whatsapp">Enviar mensaje por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACTO & FORMULARIO -->
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Info de contacto -->
+          <div class="contact-info-box">
+            <span class="badge badge-mint">Contacto Directo</span>
+            <h2>Estamos aquí para orientarte</h2>
+            <p style="margin-bottom: 30px;">Comunícate con nosotros para resolver tus dudas sobre el proceso o agendar una consulta inicial.</p>
+
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">📱</div>
+              <div>
+                <strong>WhatsApp / Teléfono:</strong>
+                <p id="data-phone">[TELÉFONO / WHATSAPP]</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">✉️</div>
+              <div>
+                <strong>Correo Electrónico:</strong>
+                <p id="data-email">[CORREO_ELECTRÓNICO]</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">📍</div>
+              <div>
+                <strong>Ubicación:</strong>
+                <p id="data-address">[DIRECCIÓN_DEL_CONSULTORIO]</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">⏰</div>
+              <div>
+                <strong>Horarios de Atención:</strong>
+                <p id="data-schedule">[HORARIOS_DE_ATENCIÓN]</p>
+              </div>
+            </div>
+
+            <!-- Google Maps Placeholder Box -->
+            <div class="map-box" aria-label="Espacio reservado para mapa">
+              [Ubicación en Google Maps - Espacio Reservado]
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <div class="contact-form-box">
+            <h3 style="margin-bottom: 20px;">Solicitar Información o Cita</h3>
+            
+            <form id="appointment-form">
+              <div class="form-group">
+                <label for="parent-name">Nombre del padre, madre o tutor *</label>
+                <input type="text" id="parent-name" class="form-control" placeholder="Tu nombre completo" required>
+              </div>
+
+              <div class="form-group">
+                <label for="parent-email">Correo electrónico *</label>
+                <input type="email" id="parent-email" class="form-control" placeholder="ejemplo@correo.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="parent-phone">WhatsApp / Teléfono *</label>
+                <input type="tel" id="parent-phone" class="form-control" placeholder="Número de contacto" required>
+              </div>
+
+              <div class="form-group">
+                <label for="child-age">Edad aproximada del menor</label>
+                <input type="text" id="child-age" class="form-control" placeholder="Ej. 7 años">
+              </div>
+
+              <div class="form-group">
+                <label for="contact-reason">Motivo general de contacto</label>
+                <textarea id="contact-reason" class="form-control" placeholder="¿En qué les gustaría recibir orientación?"></textarea>
+              </div>
+
+              <div class="form-group">
+                <div class="checkbox-group">
+                  <input type="checkbox" id="privacy-check" required>
+                  <label for="privacy-check">Autorizo el uso de estos datos únicamente para responder a mi solicitud de contacto.</label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Solicitar Información</button>
+            </form>
+
+            <div class="form-success-msg" id="form-success">
+              ✓ ¡Gracias! Hemos recibido tu solicitud de contacto. Nos comunicaremos contigo muy pronto.
+              <p style="font-size:0.8rem; margin-top:8px; font-weight:normal;">(Modo demostración de envío)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Downloadable Free Resource Banner -->
+        <div class="download-banner">
+          <div>
+            <span class="badge badge-peach">Recurso Gratuito</span>
+            <h3>Guía para hablar con niños sobre sus emociones</h3>
+            <p style="font-size: 0.95rem; margin-top: 4px;">Un breve PDF preparado por el equipo con pautas sencillas para aplicar en casa.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="openDownloadModal()">Descargar Guía (PDF)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/[NUMERO_WHATSAPP]" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <span class="whatsapp-tooltip">Escríbenos por WhatsApp</span>
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+  </a>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 id="footer-clinic-title">Consultorio Psicología Infantil</h3>
+          <p>Un espacio profesional y humano dedicado al cuidado de la salud mental de los niños y al acompañamiento empático de las familias.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#equipo">Nuestro Equipo</a></li>
+            <li><a href="#enfoque">Enfoque</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="#rincon-ninos">Rincón de los Niños</a></li>
+            <li><a href="#faq">Preguntas Frecuentes</a></li>
+            <li><a href="#contacto">Solicitar Cita</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Legales</h4>
+          <ul>
+            <li><a href="#" onclick="openModal('Aviso de Privacidad', 'Este es un placeholder para el documento legal del Aviso de Privacidad.'); return false;">Aviso de Privacidad</a></li>
+            <li><a href="#" onclick="openModal('Términos y Condiciones', 'Este es un placeholder para los Términos y Condiciones del servicio.'); return false;">Términos y Condiciones</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year-copy">2026</span> Consultorio de Atención Psicológica Infantil. Todos los derechos reservados.</p>
+        <p class="disclaimer-text">La información presentada en este sitio es de carácter informativo y no sustituye una valoración profesional presencial.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC MODAL REUSABLE -->
+  <div class="modal-overlay" id="generic-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Cerrar ventana">&times;</button>
+      <h3 id="modal-title" style="margin-bottom: 12px;">Título</h3>
+      <div id="modal-body" style="color: var(--clr-text-muted); font-size: 0.95rem;">Contenido</div>
+    </div>
+  </div>
+
+  <!-- JavaScript logic & editable data object -->
+  <script>
+    /* ==========================================================================
+       DATOS EDITABLES DEL CONSULTORIO (CONFIG OBJECT)
+       ========================================================================== */
+    const CLINIC_CONFIG = {
+      name: "Consultorio de Atención Psicológica Infantil",
+      phone: "+52 [TELÉFONO_EDITABLE]",
+      whatsapp: "[NUMERO_WHATSAPP]",
+      email: "contacto@consultoriopsicologico.com",
+      address: "Av. Principal #123, Colonia Centro, Ciudad",
+      schedule: "Lunes a Viernes: 09:00 - 19:00 | Sábados: 09:00 - 14:00",
+      professionals: [
+        {
+          name: "[Nombre Profesional 1]",
+          role: "Psicóloga Infantil",
+          cedula: "XXXXXXXX",
+          bio: "Especialista en psicología clínica infantil y terapia a través del juego."
+        },
+        {
+          name: "[Nombre Profesional 2]",
+          role: "Psicóloga / Terapeuta Familiar",
+          cedula: "XXXXXXXX",
+          bio: "Acompañante de crianza y procesos emocionales de la adolescencia."
+        },
+        {
+          name: "[Nombre Profesional 3]",
+          role: "Psicóloga Evaluadora",
+          cedula: "XXXXXXXX",
+          bio: "Especialista en desarrollo infantil y valoraciones psicopedagógicas."
+        }
+      ]
+    };
+
+    // Populate data into HTML elements
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("data-clinic-name").textContent = CLINIC_CONFIG.name;
+      document.getElementById("footer-clinic-title").textContent = CLINIC_CONFIG.name;
+      document.getElementById("data-phone").textContent = CLINIC_CONFIG.phone;
+      document.getElementById("data-email").textContent = CLINIC_CONFIG.email;
+      document.getElementById("data-address").textContent = CLINIC_CONFIG.address;
+      document.getElementById("data-schedule").textContent = CLINIC_CONFIG.schedule;
+
+      document.getElementById("prof1-name").textContent = CLINIC_CONFIG.professionals[0].name;
+      document.getElementById("prof1-cedula").textContent = CLINIC_CONFIG.professionals[0].cedula;
+      document.getElementById("prof2-name").textContent = CLINIC_CONFIG.professionals[1].name;
+      document.getElementById("prof2-cedula").textContent = CLINIC_CONFIG.professionals[1].cedula;
+      document.getElementById("prof3-name").textContent = CLINIC_CONFIG.professionals[2].name;
+      document.getElementById("prof3-cedula").textContent = CLINIC_CONFIG.professionals[2].cedula;
+    });
+
+    /* ==========================================================================
+       STICKY NAVBAR & READING PROGRESS BAR
+       ========================================================================== */
+    const navbar = document.getElementById("navbar");
+    const progressBar = document.getElementById("progress-bar");
+
+    window.addEventListener("scroll", () => {
+      // Sticky styling
+      if (window.scrollY > 40) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+
+      // Reading progress calculator
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      progressBar.style.width = scrolled + "%";
+    });
+
+    /* Mobile Menu Toggle */
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const navLinks = document.getElementById("nav-links");
+
+    mobileBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // Close menu when clicking link
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("active"));
+    });
+
+    /* Active section highlight */
+    const sections = document.querySelectorAll("section[id]");
+    window.addEventListener("scroll", () => {
+      const scrollY = window.pageYOffset;
+      sections.forEach(current => {
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - 100;
+        const sectionId = current.getAttribute("id");
+        const navTarget = document.querySelector(`.nav-links a[href*=${sectionId}]`);
+        if (navTarget) {
+          if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            navTarget.classList.add("active");
+          } else {
+            navTarget.classList.remove("active");
+          }
+        }
+      });
+    });
+
+    /* ==========================================================================
+       RINCÓN DE LOS NIÑOS INTERACTION
+       ========================================================================== */
+    const emotionData = {
+      alegria: {
+        icon: "😊",
+        title: "ALEGRÍA",
+        desc: "La alegría nos hace sentir energía bonita en el cuerpo. Nos dan ganas de sonreír, jugar y compartir momentos felices con quienes queremos."
+      },
+      tristeza: {
+        icon: "😢",
+        title: "TRISTEZA",
+        desc: "La tristeza nos avisa que algo nos dolió o que extrañamos algo. Está bien llorar o querer estar tranquilos un ratito."
+      },
+      enojo: {
+        icon: "😡",
+        title: "ENOJO",
+        desc: "El enojo nos avisa que algo no nos gusta o nos parece injusto. Podemos hacer una pausa, respirar hondo y contarle a un adulto cómo nos sentimos."
+      },
+      miedo: {
+        icon: "😨",
+        title: "MIEDO",
+        desc: "El miedo nos protege y nos pide tener precaución. Cuando sientas miedo, puedes buscar el abrazo o apoyo de alguien que te cuide."
+      },
+      calma: {
+        icon: "😌",
+        title: "CALMA",
+        desc: "La calma es la sensación de paz en la mente y el cuerpo. Nos ayuda a pensar con claridad y a disfrutar el momento presente."
+      },
+      confusion: {
+        icon: "😕",
+        title: "CONFUSIÓN",
+        desc: "La confusión ocurre cuando no entendemos bien lo que pasa. Hacer preguntas a los papás o profes nos ayuda a sentir orden."
+      }
+    };
+
+    const emotionBtns = document.querySelectorAll(".emotion-btn");
+    const emoIcon = document.getElementById("emo-icon");
+    const emoTitle = document.getElementById("emo-title");
+    const emoDesc = document.getElementById("emo-desc");
+
+    emotionBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        emotionBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        
+        const emoKey = btn.getAttribute("data-emotion");
+        const data = emotionData[emoKey];
+        if (data) {
+          emoIcon.textContent = data.icon;
+          emoTitle.textContent = data.title;
+          emoDesc.textContent = data.desc;
+        }
+      });
+    });
+
+    /* ==========================================================================
+       FAQ ACCORDION
+       ========================================================================== */
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+      const question = item.querySelector(".faq-question");
+      question.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        
+        // Close other FAQ items
+        faqItems.forEach(i => {
+          i.classList.remove("open");
+          i.querySelector(".faq-answer").style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          const answer = item.querySelector(".faq-answer");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+    /* ==========================================================================
+       FORM SUBMISSION DEMO
+       ========================================================================== */
+    const form = document.getElementById("appointment-form");
+    const formSuccess = document.getElementById("form-success");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.style.display = "none";
+      formSuccess.style.display = "block";
+    });
+
+    /* ==========================================================================
+       MAGIC STAR MOUSE TRAIL
+       ========================================================================== */
+    const magicStar = document.querySelector(".magic-star");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (!prefersReducedMotion.matches && window.innerWidth > 768) {
+      document.addEventListener("mousemove", (e) => {
+        magicStar.style.opacity = "0.7";
+        magicStar.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+      });
+
+      document.addEventListener("mouseleave", () => {
+        magicStar.style.opacity = "0";
+      });
+    }
+
+    /* ==========================================================================
+       REUSABLE MODAL HANDLER
+       ========================================================================== */
+    const genericModal = document.getElementById("generic-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+
+    function openModal(title, content) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = content;
+      genericModal.classList.add("open");
+      genericModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      genericModal.classList.remove("open");
+      genericModal.setAttribute("aria-hidden", "true");
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    genericModal.addEventListener("click", (e) => {
+      if (e.target === genericModal) closeModal();
+    });
+
+    function openDownloadModal() {
+      openModal(
+        "Descarga de Guía sobre Emociones",
+        "<p>Tu descarga de la <strong>'Guía breve para hablar con niños sobre sus emociones'</strong> iniciará de manera simulada.</p><br><a class='btn btn-primary' style='width:100%; text-decoration:none;' href='#' onclick='closeModal(); alert(\"Documento de demostración PDF descargado.\"); return false;'>Confirmar Descarga PDF</a>"
+      );
+    }
+  </script>
+</body>
+</html>
